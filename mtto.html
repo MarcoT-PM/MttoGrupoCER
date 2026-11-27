@@ -212,7 +212,7 @@
     }
     .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(11, 30, 66, 0.35); filter: brightness(1.05); }
 
-    /* BARRA DE FILTROS MULTICRITERIO EN BITÁCORA */
+    /* PANEL DE FILTROS MULTICRITERIO EN BITÁCORA */
     .filter-panel {
       background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;
@@ -435,15 +435,16 @@
   </div>
 </div>
 
-<!-- MODAL 4: ALTA DE NUEVO USUARIO (SOLO ADMIN) -->
-<div class="modal-overlay" id="modalNuevoUsuario">
+<!-- MODAL 4: ALTA / EDICIÓN DE USUARIO (SOLO ADMIN) -->
+<div class="modal-overlay" id="modalUsuarioPadron">
   <div class="modal-box" style="max-width: 500px;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-      <h3 style="font-size: 14px; color: var(--primary); text-transform: uppercase;">Registrar Nuevo Acceso</h3>
-      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalNuevoUsuario')">✕</button>
+      <h3 style="font-size: 14px; color: var(--primary); text-transform: uppercase;" id="modalUsuarioTitulo">Registrar Nuevo Acceso</h3>
+      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalUsuarioPadron')">✕</button>
     </div>
 
-    <form id="formNuevoUsuario" onsubmit="event.preventDefault(); guardarNuevoUsuarioPadron();">
+    <form id="formUsuarioPadron" onsubmit="event.preventDefault(); guardarUsuarioPadron();">
+      <input type="hidden" id="usrEditId">
       <div class="form-grid">
         <div class="col-12 form-group">
           <label class="form-label">Nombre Completo *</label>
@@ -494,9 +495,9 @@
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px;">
-        <button type="button" class="btn-submit" style="background: #64748b; height: 38px; width: auto; padding: 0 14px; margin:0;" onclick="cerrarModal('modalNuevoUsuario')">Cancelar</button>
+        <button type="button" class="btn-submit" style="background: #64748b; height: 38px; width: auto; padding: 0 14px; margin:0;" onclick="cerrarModal('modalUsuarioPadron')">Cancelar</button>
         <button type="submit" class="btn-submit" id="btnGuardarUsuario" style="height: 38px; width: auto; padding: 0 18px; margin:0;">
-          <span>💾</span> Guardar Acceso
+          <span>💾</span> Guardar Cambios
         </button>
       </div>
     </form>
@@ -550,7 +551,6 @@
       </div>
 
       <form id="formReporte" onsubmit="event.preventDefault(); guardarNuevoReporte();">
-        <!-- SECCIÓN 1: SOLICITANTE -->
         <div class="section-card" style="padding-top:0; margin-top:0; border-top:none;">
           <div class="section-header">
             <div class="section-num">1</div>
@@ -572,7 +572,6 @@
           </div>
         </div>
 
-        <!-- SECCIÓN 2: UBICACIÓN Y ÁREA AFECTADA -->
         <div class="section-card">
           <div class="section-header">
             <div class="section-num">2</div>
@@ -632,7 +631,6 @@
                 <option value="Otro">Otro</option>
               </select>
             </div>
-            <!-- CAMPO CONDICIONAL SI ELIGE "OTRO" -->
             <div class="col-6 form-group hidden" id="boxTipoOtro">
               <label class="form-label" style="color: var(--accent);">Especifique el Tipo de Daño *</label>
               <input type="text" id="repTipoOtroInput" placeholder="Describe el tipo de daño...">
@@ -640,7 +638,6 @@
           </div>
         </div>
 
-        <!-- SECCIÓN 3: NIVEL DE IMPACTO -->
         <div class="section-card">
           <div class="section-header">
             <div class="section-num">3</div>
@@ -688,7 +685,6 @@
           </div>
         </div>
 
-        <!-- SECCIÓN 4: DESCRIPCIÓN Y EVIDENCIA -->
         <div class="section-card">
           <div class="section-header">
             <div class="section-num">4</div>
@@ -740,7 +736,6 @@
           <p>Monitoreo de levantamientos, asignación de folios ClickUp y estatus de atención.</p>
         </div>
         <div style="display: flex; gap: 8px;">
-          <!-- BOTÓN DESCARGA CSV SIN ASIGNAR (EXCLUSIVO MTTO Y ADMIN) -->
           <button type="button" id="btnDescargarSinAsignar" class="btn-submit hidden" style="width: auto; height: 36px; padding: 0 14px; font-size: 11px; margin: 0; background: #059669;" onclick="descargarCSVSinAsignar()">
             📥 Descargar Sin Asignar (CSV)
           </button>
@@ -750,7 +745,6 @@
         </div>
       </div>
 
-      <!-- INDICADORES RÁPIDOS -->
       <div class="kpi-container">
         <div class="kpi-card" style="border-left: 4px solid #dc2626;">
           <span class="kpi-title">Sin Atender (Por Mapear)</span>
@@ -774,7 +768,6 @@
         </div>
       </div>
 
-      <!-- PANEL DE FILTROS MULTICRITERIO SIMULTÁNEOS -->
       <div class="filter-panel">
         <div class="filter-row">
           <button type="button" id="btnFiltroMisReportes" class="btn-submit" style="width: auto; height: 38px; padding: 0 14px; margin: 0; font-size: 11px; background: #ffffff; color: var(--primary); border: 1px solid var(--border-strong);" onclick="toggleMisReportes()">
@@ -823,7 +816,6 @@
         </div>
       </div>
 
-      <!-- TABLA MAESTRA DE BITÁCORA -->
       <div class="table-container">
         <table class="modern-table" id="tblBitacora">
           <thead>
@@ -883,7 +875,7 @@
               <th>área</th>
               <th>distribuidora</th>
               <th>rol_interfaz</th>
-              <th style="width: 50px; text-align: center;">Eliminar</th>
+              <th style="width: 85px; text-align: center;">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -1031,11 +1023,8 @@ function aplicarPerfilEnInterfaz() {
   const esAdmin = (rol === 'Admin');
   const esMttoOAdmin = (rol === 'Mtto' || rol === 'Admin');
 
-  // Pestaña 3 exclusiva Admin
   document.getElementById("btnNavAccesos").classList.toggle("hidden", !esAdmin);
   document.getElementById("lblNavAdmin").classList.toggle("hidden", !esAdmin);
-
-  // Botón descarga CSV sin asignar exclusivo Mtto y Admin
   document.getElementById("btnDescargarSinAsignar").classList.toggle("hidden", !esMttoOAdmin);
 
   cambiarVista('captura');
@@ -1135,7 +1124,6 @@ async function cargarBitacoraIncidencias() {
     const { data, error } = await sb.from('vista_incidencias_mtto').select('*').order('fecha_reporte', { ascending: false });
     if (error) throw error;
 
-    // Ordenar por criticidad (Alto -> Medio -> Bajo) y luego fecha
     const peso = { 'Alto': 1, 'Medio': 2, 'Bajo': 3 };
     incidenciasEnMemoria = (data || []).sort((a, b) => {
       const pA = peso[a.flujo_clientes] || 4;
@@ -1254,7 +1242,6 @@ function aplicarFiltrosBitacora() {
       ? `<span class="folio-pill">${t.folio_clickup}</span>` 
       : `<span style="font-size:10px; color:var(--text-soft); font-style:italic;">Sin asignar</span>`;
 
-    // Botones de acción dinámicos
     let btnsHtml = `<button type="button" class="btn-action-icon" title="Ver Expediente y Fotos" onclick="abrirModalExpediente('${t.id}')">👁️</button>`;
 
     if (esMttoOAdmin && t.estatus !== 'Concluido') {
@@ -1279,7 +1266,7 @@ function aplicarFiltrosBitacora() {
   });
 }
 
-// 2.1 ACCIONES DE MTTO Y PROPIETARIO EN BITÁCORA
+// 2.1 ACCIONES EN BITÁCORA
 function abrirModalClickUp(id) {
   const t = incidenciasEnMemoria.find(item => item.id === id);
   document.getElementById("cuTicketId").value = id;
@@ -1368,7 +1355,7 @@ async function borrarIncidenciaPropia(id) {
   }
 }
 
-// 2.2 DESCARGA CSV DE REPORTES SIN ASIGNAR (MTTO / ADMIN)
+// 2.2 DESCARGA CSV DE REPORTES SIN ASIGNAR
 function descargarCSVSinAsignar() {
   const pendientes = incidenciasEnMemoria.filter(t => t.estatus === 'Sin atender');
   if (pendientes.length === 0) {
@@ -1450,7 +1437,7 @@ function abrirModalExpediente(id) {
 }
 
 // ==========================================
-// 3. PADRÓN DE ACCESOS (EXCLUSIVO ADMIN)
+// 3. PADRÓN DE ACCESOS (ALTA, EDICIÓN Y BAJA)
 // ==========================================
 async function cargarPadronUsuarios() {
   if (!usuarioActual || usuarioActual.rol_interfaz !== 'Admin') return;
@@ -1496,7 +1483,8 @@ function filtrarTablaUsuarios() {
       <td>${u.area}</td>
       <td><strong>${u.distribuidoras}</strong></td>
       <td><span class="folio-pill">${u.rol_interfaz}</span></td>
-      <td style="text-align:center;">
+      <td style="text-align:center; white-space:nowrap;">
+        <button type="button" class="btn-action-icon" title="Editar Acceso" onclick="abrirModalEditarUsuario('${u.id}')">✏️</button>
         <button type="button" class="btn-action-icon" style="color:#dc2626;" title="Eliminar Acceso" onclick="eliminarUsuarioPadron('${u.id}', '${u.nombre_completo}')">🗑️</button>
       </td>
     </tr>`;
@@ -1504,34 +1492,71 @@ function filtrarTablaUsuarios() {
 }
 
 function abrirModalNuevoUsuario() {
-  document.getElementById("formNuevoUsuario").reset();
-  document.getElementById("modalNuevoUsuario").classList.add("open");
+  document.getElementById("formUsuarioPadron").reset();
+  document.getElementById("usrEditId").value = "";
+  document.getElementById("modalUsuarioTitulo").innerText = "Registrar Nuevo Acceso";
+  document.getElementById("modalUsuarioPadron").classList.add("open");
 }
 
-async function guardarNuevoUsuarioPadron() {
+function abrirModalEditarUsuario(id) {
+  const u = usuariosEnMemoria.find(item => item.id === id);
+  if (!u) return;
+
+  document.getElementById("usrEditId").value = u.id;
+  document.getElementById("modalUsuarioTitulo").innerText = "Editar Acceso Existente";
+  document.getElementById("usrNombre").value = u.nombre_completo;
+  document.getElementById("usrEmail").value = u.email_corporativo;
+  document.getElementById("usrTelefono").value = u.telefono || "";
+  document.getElementById("usrArea").value = u.area;
+  document.getElementById("usrDist").value = u.distribuidoras;
+  document.getElementById("usrRol").value = u.rol_interfaz;
+
+  document.getElementById("modalUsuarioPadron").classList.add("open");
+}
+
+async function guardarUsuarioPadron() {
   const btn = document.getElementById("btnGuardarUsuario");
+  const editId = document.getElementById("usrEditId").value;
+  
+  const payload = {
+    nombre_completo: document.getElementById("usrNombre").value.trim(),
+    email_corporativo: document.getElementById("usrEmail").value.trim().toLowerCase(),
+    telefono: document.getElementById("usrTelefono").value.trim() || null,
+    area: document.getElementById("usrArea").value,
+    distribuidoras: document.getElementById("usrDist").value,
+    rol_interfaz: document.getElementById("usrRol").value
+  };
+
   btn.disabled = true;
   btn.innerText = "Guardando...";
 
   try {
-    const { error } = await sb.from('usuarios_autorizados').insert([{
-      nombre_completo: document.getElementById("usrNombre").value.trim(),
-      email_corporativo: document.getElementById("usrEmail").value.trim().toLowerCase(),
-      telefono: document.getElementById("usrTelefono").value.trim() || null,
-      area: document.getElementById("usrArea").value,
-      distribuidoras: document.getElementById("usrDist").value,
-      rol_interfaz: document.getElementById("usrRol").value
-    }]);
+    if (editId) {
+      // MODO EDICIÓN (UPDATE)
+      const { error } = await sb.from('usuarios_autorizados').update(payload).eq('id', editId);
+      if (error) throw error;
 
-    if (error) throw error;
-    mostrarToast("Acceso Creado", "El usuario ya puede ingresar con su correo.");
-    cerrarModal("modalNuevoUsuario");
+      // Actualizar sesión local si el admin editó su propio registro
+      if (usuarioActual && usuarioActual.id === editId) {
+        usuarioActual = { ...usuarioActual, ...payload };
+        localStorage.setItem("grupocer_mtto_user", JSON.stringify(usuarioActual));
+        aplicarPerfilEnInterfaz();
+      }
+      mostrarToast("Acceso Actualizado", `Se guardaron los cambios de ${payload.nombre_completo}.`);
+    } else {
+      // MODO ALTA (INSERT)
+      const { error } = await sb.from('usuarios_autorizados').insert([payload]);
+      if (error) throw error;
+      mostrarToast("Acceso Creado", "El usuario ya puede ingresar con su correo.");
+    }
+
+    cerrarModal("modalUsuarioPadron");
     cargarPadronUsuarios();
   } catch (err) {
-    alert("Error al registrar usuario: " + err.message);
+    alert("Error al guardar usuario: " + err.message);
   } finally {
     btn.disabled = false;
-    btn.innerText = "💾 Guardar Acceso";
+    btn.innerText = "💾 Guardar Cambios";
   }
 }
 
