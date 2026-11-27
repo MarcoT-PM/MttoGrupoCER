@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Control de Incidencias & Mantenimiento | Grupo CER</title>
+  <title>Portal de Incidencias & Calidad | Grupo CER</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,6 @@
       --text-muted: #475569;
       --text-soft: #94a3b8;
 
-      /* Semáforo de Criticidad */
       --flujo-alto: #dc2626;
       --flujo-alto-soft: rgba(254, 242, 242, 0.9);
       --flujo-medio: #d97706;
@@ -105,31 +104,29 @@
     /* CONTENEDOR PRINCIPAL */
     .app-main { margin-left: var(--sidebar-w); flex: 1; padding: 32px; max-width: calc(100vw - var(--sidebar-w)); }
     .glass-canvas {
-      max-width: 1080px; margin: 0 auto;
+      max-width: 1160px; margin: 0 auto;
       background: var(--surface-glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-radius: var(--radius-lg);
-      padding: 38px;
+      padding: 36px;
       box-shadow: var(--shadow-card);
       border: 1px solid var(--border-glass);
     }
 
-    .header-branding { text-align: center; margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); }
+    .header-branding { text-align: center; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border-subtle); }
     .header-branding img { height: 42px; margin-bottom: 10px; }
-    .header-branding h1 { color: var(--primary); font-size: 21px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+    .header-branding h1 { color: var(--primary); font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
     .header-branding p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
 
     /* KPIS */
-    .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .kpi-card {
       background: var(--surface-card);
       backdrop-filter: blur(12px);
-      border-radius: var(--radius-md); padding: 18px 20px;
+      border-radius: var(--radius-md); padding: 16px 18px;
       border: 1px solid var(--border-glass); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(11, 30, 66, 0.06); }
     .kpi-title { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .kpi-value { font-size: 22px; font-weight: 800; color: var(--primary); }
     .kpi-subtext { font-size: 10px; color: var(--text-muted); font-weight: 600; }
@@ -153,7 +150,7 @@
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-label { font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
-    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+    input[type="text"], input[type="email"], select, textarea {
       height: 44px; padding: 10px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong);
       font-size: 12px; color: var(--text-main); background: rgba(255, 255, 255, 0.85); outline: none; transition: all 0.2s ease; width: 100%;
     }
@@ -163,54 +160,36 @@
 
     /* SELECTOR DE CRITICIDAD */
     .criticidad-cards-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
-
     .criticidad-card {
-      background: rgba(255, 255, 255, 0.65);
-      border: 2px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.65); border: 2px solid var(--border-subtle); border-radius: var(--radius-md);
       padding: 18px 16px; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden;
-      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; backdrop-filter: blur(8px);
     }
     .criticidad-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(11, 30, 66, 0.08); background: rgba(255, 255, 255, 0.9); }
-
     .card-top-row { display: flex; justify-content: space-between; align-items: center; }
-    .criticidad-icon-bubble {
-      width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center;
-      justify-content: center; font-size: 20px; transition: transform 0.25s ease;
-    }
+    .criticidad-icon-bubble { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .badge-pill { font-size: 9px; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.5px; }
     .criticidad-titulo { font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; margin-top: 2px; }
     .criticidad-desc { font-size: 11px; color: var(--text-muted); font-weight: 500; line-height: 1.4; }
-
     .check-indicador {
       position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; border-radius: 50%;
       border: 2px solid rgba(203, 213, 225, 0.9); display: flex; align-items: center; justify-content: center;
       font-size: 11px; color: transparent; transition: all 0.2s ease;
     }
 
-    .criticidad-card.alto.selected {
-      border-color: var(--flujo-alto); background: var(--flujo-alto-soft);
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
-    }
+    .criticidad-card.alto.selected { border-color: var(--flujo-alto); background: var(--flujo-alto-soft); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18); }
     .criticidad-card.alto.selected .check-indicador { background: var(--flujo-alto); border-color: var(--flujo-alto); color: #ffffff; }
     .criticidad-card.alto.selected .criticidad-titulo { color: var(--flujo-alto); }
     .criticidad-card.alto .criticidad-icon-bubble { background: #fee2e2; }
     .criticidad-card.alto .badge-pill { background: #fef2f2; color: var(--flujo-alto); border: 1px solid #fecaca; }
 
-    .criticidad-card.medio.selected {
-      border-color: var(--flujo-medio); background: var(--flujo-medio-soft);
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18);
-    }
+    .criticidad-card.medio.selected { border-color: var(--flujo-medio); background: var(--flujo-medio-soft); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18); }
     .criticidad-card.medio.selected .check-indicador { background: var(--flujo-medio); border-color: var(--flujo-medio); color: #ffffff; }
     .criticidad-card.medio.selected .criticidad-titulo { color: #b45309; }
     .criticidad-card.medio .criticidad-icon-bubble { background: #fef3c7; }
     .criticidad-card.medio .badge-pill { background: #fffbeb; color: var(--flujo-medio); border: 1px solid #fde68a; }
 
-    .criticidad-card.bajo.selected {
-      border-color: var(--flujo-bajo); background: var(--flujo-bajo-soft);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
-    }
+    .criticidad-card.bajo.selected { border-color: var(--flujo-bajo); background: var(--flujo-bajo-soft); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18); }
     .criticidad-card.bajo.selected .check-indicador { background: var(--flujo-bajo); border-color: var(--flujo-bajo); color: #ffffff; }
     .criticidad-card.bajo.selected .criticidad-titulo { color: #047857; }
     .criticidad-card.bajo .criticidad-icon-bubble { background: #d1fae5; }
@@ -225,7 +204,7 @@
     .photo-preview { width: 100%; height: 85px; object-fit: cover; border-radius: 6px; margin-top: 6px; display: none; }
 
     .btn-submit {
-      height: 48px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 800;
+      height: 46px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 800;
       background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
       color: #ffffff; border: none; cursor: pointer; display: flex;
       align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 20px;
@@ -233,102 +212,57 @@
     }
     .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(11, 30, 66, 0.35); filter: brightness(1.05); }
 
-    /* ======================================================= */
-    /* PESTAÑAS (TABS) EN CONSOLA DE TRABAJO                   */
-    /* ======================================================= */
-    .tabs-estatus-container {
-      display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px 2px;
-      border-bottom: 1px solid var(--border-subtle); margin-bottom: 16px;
+    /* BARRA DE FILTROS MULTICRITERIO EN BITÁCORA */
+    .filter-panel {
+      background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .tab-btn {
-      height: 38px; padding: 0 14px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.7);
-      color: var(--text-muted); font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; gap: 8px; cursor: pointer;
-      white-space: nowrap; transition: all 0.2s ease; flex-shrink: 0;
-    }
-    .tab-btn:hover { background: #ffffff; color: var(--primary); transform: translateY(-1px); }
-    .tab-btn.active {
-      background: var(--primary); color: #ffffff; border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(11, 30, 66, 0.2);
-    }
-    .tab-badge {
-      padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 800;
-      background: rgba(0, 0, 0, 0.08); color: inherit;
-    }
-    .tab-btn.active .tab-badge { background: rgba(255, 255, 255, 0.25); color: #ffffff; }
-
-    .legend-bar {
-      display: flex; gap: 14px; background: rgba(255, 255, 255, 0.65); padding: 10px 16px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle); font-size: 11px; margin-bottom: 14px; flex-wrap: wrap; align-items: center;
-    }
-    .legend-item { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--text-muted); }
-    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
-
-    .deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
-    .deck-card {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(12px);
-      border-radius: var(--radius-md); border: 1px solid var(--border-glass);
-      box-shadow: var(--shadow-sm); padding: 16px; display: flex; flex-direction: column; gap: 10px;
-      position: relative; border-left: 6px solid #94a3b8; transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .deck-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); background: #ffffff; }
-    .deck-card.flujo-Alto { border-left-color: var(--flujo-alto); }
-    .deck-card.flujo-Medio { border-left-color: var(--flujo-medio); }
-    .deck-card.flujo-Bajo { border-left-color: var(--flujo-bajo); }
-    .deck-card.retrabajo-activo { background: rgba(254, 242, 242, 0.85); border-color: #fca5a5; }
-
-    .deck-header { display: flex; justify-content: space-between; align-items: flex-start; }
-    .deck-dist { font-size: 10px; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-    .deck-title { font-size: 13px; font-weight: 800; color: var(--text-main); }
-    .deck-meta { font-size: 10px; color: var(--text-muted); display: flex; gap: 6px; flex-wrap: wrap; }
-    .deck-photos { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0; }
-    .deck-photos img { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-subtle); cursor: pointer; }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .filter-row select, .filter-row input { height: 38px; font-size: 11px; flex: 1; min-width: 150px; }
 
     /* ESTATUS BADGES */
-    .status-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
-    .status-sin-empezar { background: #fee2e2; color: #b91c1c; }
-    .status-en-proceso  { background: #fef3c7; color: #b45309; }
-    .status-por-validar { background: #e0e7ff; color: #4338ca; }
-    .status-retrabajo   { background: #dc2626; color: #ffffff; animation: pulse 1.5s infinite; }
+    .status-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
+    .status-sin-atender { background: #fee2e2; color: #b91c1c; }
+    .status-en-proceso  { background: #e0e7ff; color: #4338ca; }
+    .status-rechazado   { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .status-concluido   { background: #dcfce7; color: #15803d; }
-    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.75; } 100% { opacity: 1; } }
 
-    .atraso-pill { font-size: 9px; font-weight: 800; color: #dc2626; background: #fee2e2; padding: 2px 6px; border-radius: 999px; }
+    .folio-pill {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; font-family: monospace;
+    }
 
     /* TABLAS */
-    .table-container { border-radius: var(--radius-md); border: 1px solid var(--border-subtle); overflow-x: auto; margin-top: 14px; background: rgba(255, 255, 255, 0.7); }
+    .table-container { border-radius: var(--radius-md); border: 1px solid var(--border-subtle); overflow-x: auto; margin-top: 10px; background: rgba(255, 255, 255, 0.7); }
     .modern-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    .modern-table th { background: rgba(248, 250, 252, 0.9); color: var(--primary); font-weight: 800; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
-    .modern-table td { padding: 9px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; background: rgba(255, 255, 255, 0.65); }
+    .modern-table th { background: rgba(248, 250, 252, 0.95); color: var(--primary); font-weight: 800; padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+    .modern-table td { padding: 9px 12px; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; background: rgba(255, 255, 255, 0.7); }
+
+    .btn-action-icon {
+      background: #ffffff; border: 1px solid var(--border-strong); border-radius: 6px; cursor: pointer;
+      font-size: 12px; padding: 4px 7px; display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .btn-action-icon:hover { background: var(--surface-glass); border-color: var(--accent); transform: translateY(-1px); }
+
+    .deck-photos { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
+    .deck-photos img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-subtle); cursor: pointer; }
 
     /* MODALES */
     .modal-overlay {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(11, 30, 66, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(11, 30, 66, 0.65); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; z-index: 10000;
       opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
     .modal-overlay.open { opacity: 1; pointer-events: auto; }
     .modal-box {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(20px);
-      border-radius: var(--radius-lg); width: 92%; max-width: 580px; max-height: 90vh;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg); width: 92%; max-width: 560px; max-height: 90vh;
       overflow-y: auto; padding: 26px; box-shadow: var(--shadow-elevated);
       border: 1px solid var(--border-glass);
     }
-
-    .star-rating { display: flex; gap: 8px; font-size: 28px; cursor: pointer; color: #cbd5e1; margin: 8px 0; justify-content: center; }
-    .star-rating span:hover, .star-rating span.active { color: #f59e0b; }
-
-    .btn-action-icon {
-      background: #ffffff; border: 1px solid var(--border-strong); border-radius: 6px; cursor: pointer;
-      font-size: 13px; padding: 4px 8px; display: inline-flex; align-items: center; justify-content: center;
-      transition: all 0.2s;
-    }
-    .btn-action-icon:hover { background: var(--surface-glass); border-color: var(--accent); }
 
     #toastContainer { position: fixed; top: 18px; right: 18px; z-index: 99999; display: flex; flex-direction: column; gap: 8px; }
     .toast {
@@ -337,7 +271,7 @@
     }
     .hidden { display: none !important; }
 
-    /* REGLAS RESPONSIVAS MÓVIL */
+    /* RESPONSIVO MÓVIL */
     @media (max-width: 768px) {
       body { flex-direction: column; }
       .app-sidebar {
@@ -349,18 +283,10 @@
       .nav-btn { height: 100%; flex-direction: column; justify-content: center; align-items: center; font-size: 9px; gap: 2px; padding: 2px; }
       .app-main { margin-left: 0; padding: 12px 10px 80px 10px; max-width: 100vw; }
       .glass-canvas { padding: 18px 12px; border-radius: var(--radius-md); }
-
       .col-6, .col-4 { flex: 0 0 100% !important; width: 100% !important; }
       .criticidad-cards-container { grid-template-columns: 1fr !important; }
-
-      .deck-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
-      .deck-card { min-width: 0 !important; width: 100% !important; padding: 14px 12px !important; }
-
-      #viewConsola .glass-canvas > div[style*="display: flex; gap: 8px;"] {
-        flex-direction: column !important; gap: 8px !important;
-      }
-      #filtroConsolaDist, #busquedaConsolaTexto { min-width: 100% !important; width: 100% !important; }
-      .legend-bar { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; padding: 10px 12px !important; }
+      .filter-row { flex-direction: column; align-items: stretch; }
+      .filter-row select, .filter-row input, .filter-row button { width: 100% !important; min-width: 100% !important; }
     }
   </style>
 
@@ -369,26 +295,23 @@
     const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9weHpreWl2b2tzcHphb2tmZnhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3NTg1MDksImV4cCI6MjEwODMzNDUwOX0.Wvr7SBmvdLqVnfj6ZfC6a8vV9GlF72vE2B7OLtMZfEc";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
-    const CLAVE_ADMIN_BORRADO = "TEOM021128";
     let usuarioActual = null;
-
-    const CORREO_DIRECTOR = "jumartinez@grupocer.com.mx";
-    const CORREOS_COPIA = ["gcervera@avasa.com.mx", "jarjona@avasa.com.mx", "jlara@grupocer.com.mx", "mtellez@avasa.com.mx"];
+    let incidenciasEnMemoria = [];
+    let usuariosEnMemoria = [];
+    let filtroMisReportesActivo = false;
 
     function cambiarVista(vista) {
       document.getElementById("viewCaptura").classList.toggle("hidden", vista !== 'captura');
-      document.getElementById("viewConsulta").classList.toggle("hidden", vista !== 'consulta');
-      document.getElementById("viewDashboard").classList.toggle("hidden", vista !== 'dashboard');
-      document.getElementById("viewConsola").classList.toggle("hidden", vista !== 'consola');
+      document.getElementById("viewBitacora").classList.toggle("hidden", vista !== 'bitacora');
+      document.getElementById("viewAccesos").classList.toggle("hidden", vista !== 'accesos');
 
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.classList.remove("active");
         if (b.getAttribute("data-view") === vista) b.classList.add("active");
       });
 
-      if (vista === 'consulta') cargarConsultaPublica();
-      if (vista === 'dashboard') cargarDashboardMtto();
-      if (vista === 'consola') cargarConsolaMtto();
+      if (vista === 'bitacora') cargarBitacoraIncidencias();
+      if (vista === 'accesos') cargarPadronUsuarios();
     }
   </script>
 </head>
@@ -396,12 +319,12 @@
 
 <div id="toastContainer"></div>
 
-<!-- MODAL 0: IDENTIFICACIÓN PRIMERIZA (PADRÓN) -->
+<!-- MODAL 0: IDENTIFICACIÓN POR PADRÓN -->
 <div class="modal-overlay" id="modalLogin">
   <div class="modal-box" style="max-width: 420px; text-align: center;">
     <img src="logo-grupocer.png" alt="Grupo CER" style="height: 48px; margin-bottom: 12px;" onerror="this.style.display='none'">
-    <h3 style="font-size: 16px; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">Acceso al Portal MTTO</h3>
-    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 18px;">Ingresa tu correo institucional registrado en el padrón para identificarte.</p>
+    <h3 style="font-size: 16px; color: var(--primary); text-transform: uppercase; margin-bottom: 4px;">Portal de Incidencias</h3>
+    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 18px;">Ingresa tu correo institucional registrado para acceder al sistema.</p>
 
     <div class="form-group" style="text-align: left; margin-bottom: 14px;">
       <label class="form-label">Correo Corporativo *</label>
@@ -414,204 +337,67 @@
   </div>
 </div>
 
-<!-- MODAL 1: ASIGNAR Y COMPROMISO (PRELIMINAR) -->
-<div class="modal-overlay" id="modalAsignar">
-  <div class="modal-box">
+<!-- MODAL 1: ASIGNAR FOLIO CLICKUP (MTTO / ADMIN) -->
+<div class="modal-overlay" id="modalClickUp">
+  <div class="modal-box" style="max-width: 440px;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-      <h3 style="font-size: 13px; color: var(--primary); text-transform: uppercase;" id="modalAsignarTitulo">Asignación y Compromiso</h3>
-      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalAsignar')">✕</button>
+      <h3 style="font-size: 14px; color: var(--primary); text-transform: uppercase;">Vincular Folio ClickUp</h3>
+      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalClickUp')">✕</button>
     </div>
 
-    <input type="hidden" id="asigTicketId">
-    <div class="form-grid">
-      <div class="col-12 form-group">
-        <label class="form-label">Técnico o Cuadrilla Responsable *</label>
-        <input type="text" id="asigResponsable" placeholder="Ej. Juan Pérez / Proveedor Climas">
-      </div>
-      <div class="col-6 form-group">
-        <label class="form-label">Fecha Compromiso Tentativa *</label>
-        <input type="date" id="asigFechaCompromiso" onchange="verificarHolguraFecha(this)">
-      </div>
-      <div class="col-6 form-group">
-        <label class="form-label">Costo Estimado / Cotización (MXN) *</label>
-        <input type="number" id="asigCostoEstimado" placeholder="0.00" min="0" step="0.01">
-      </div>
+    <input type="hidden" id="cuTicketId">
+    <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 14px;">
+      Ingresa el ID o Folio que se le asignó a esta incidencia dentro de ClickUp. Esto cambiará su estatus a <strong>En proceso</strong>.
+    </p>
 
-      <!-- ADVERTENCIA DE HOLGURA (> 14 DÍAS) -->
-      <div class="col-12 hidden" id="boxAlertaHolgura" style="background:#fffbeb; border:1.5px solid #fde68a; border-radius:8px; padding:10px; font-size:11px; color:#b45309; line-height:1.4;">
-        ⚠️ <strong>Atención de Plazo:</strong> Estás seleccionando una fecha compromiso a <strong id="lblDiasHolgura">X</strong> días naturales (más de 2 semanas). Este plazo prolongado quedará registrado en el Dashboard de supervisión.
-      </div>
+    <div class="form-group" style="margin-bottom: 16px;">
+      <label class="form-label">Folio / ID de Tarea ClickUp *</label>
+      <input type="text" id="cuFolioInput" placeholder="Ej. #86a4x9b2 / MTTO-104">
+    </div>
 
-      <div class="col-12 form-group">
-        <label class="form-label">Notas y Comentarios Operativos</label>
-        <textarea id="asigComentarios" placeholder="Detalles de materiales o refacciones..."></textarea>
-      </div>
-
-      <div class="col-12" style="background:var(--flujo-medio-soft); border:1px solid #fde68a; border-radius:8px; padding:10px; font-size:11px; color:#b45309; line-height:1.4;">
-        ⚠️ <strong>Atención:</strong> Una vez guardada la fecha compromiso y el costo cotizado, quedarán congelados de forma definitiva para trazabilidad de tiempos.
-      </div>
-
-      <div class="col-12" style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px;">
-        <button type="button" class="btn-submit" style="background: #64748b; height: 36px; width: auto; padding: 0 14px; margin-top:0;" onclick="cerrarModal('modalAsignar')">Cancelar</button>
-        <button type="button" class="btn-submit" id="btnGuardarAsignar" style="height: 36px; width: auto; padding: 0 18px; margin-top:0;" onclick="confirmarYGuardarAsignacion()">
-          <span>💾</span> Guardar Compromiso
-        </button>
-      </div>
+    <div style="display: flex; justify-content: flex-end; gap: 8px;">
+      <button type="button" class="btn-submit" style="background: #64748b; height: 36px; width: auto; padding: 0 14px; margin:0;" onclick="cerrarModal('modalClickUp')">Cancelar</button>
+      <button type="button" class="btn-submit" id="btnGuardarFolioCU" style="height: 36px; width: auto; padding: 0 18px; margin:0;" onclick="guardarFolioClickUp()">
+        <span>🔗</span> Vincular Folio
+      </button>
     </div>
   </div>
 </div>
 
-<!-- MODAL 2: RESOLVER INCIDENCIA (ENTREGA DE MTTO) -->
-<div class="modal-overlay" id="modalResolver">
-  <div class="modal-box">
+<!-- MODAL 2: RECHAZAR SOLICITUD (MTTO / ADMIN) -->
+<div class="modal-overlay" id="modalRechazar">
+  <div class="modal-box" style="max-width: 460px;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-      <h3 style="font-size: 13px; color: var(--flujo-bajo); text-transform: uppercase;" id="modalResolverTitulo">Entrega de Mantenimiento (Listo)</h3>
-      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalResolver')">✕</button>
+      <h3 style="font-size: 14px; color: var(--flujo-alto); text-transform: uppercase;">Rechazar Levantamiento</h3>
+      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalRechazar')">✕</button>
     </div>
 
-    <input type="hidden" id="resTicketId">
-    <div class="form-grid">
-      <div class="col-12 form-group">
-        <label class="form-label">Costo Real Final Incurrido (MXN) *</label>
-        <input type="number" id="resCostoReal" placeholder="0.00" min="0.01" step="0.01">
-      </div>
-      <div class="col-12">
-        <label class="form-label" style="color: var(--flujo-bajo);">Evidencia Fotográfica de Solución (Foto 1 Obligatoria) *</label>
-        <div class="form-grid" style="margin-top: 6px;">
-          <div class="col-4 photo-upload-box" onclick="document.getElementById('fileRes1').click()">
-            <span style="font-size: 10px; font-weight: 700; color: var(--text-muted);">Foto Cierre 1 *</span>
-            <input type="file" id="fileRes1" accept="image/*" capture="environment" style="display:none;" onchange="previewFoto(this, 'prevRes1')">
-            <img id="prevRes1" class="photo-preview">
-          </div>
-          <div class="col-4 photo-upload-box" onclick="document.getElementById('fileRes2').click()">
-            <span style="font-size: 10px; font-weight: 700; color: var(--text-muted);">Foto Cierre 2</span>
-            <input type="file" id="fileRes2" accept="image/*" capture="environment" style="display:none;" onchange="previewFoto(this, 'prevRes2')">
-            <img id="prevRes2" class="photo-preview">
-          </div>
-          <div class="col-4 photo-upload-box" onclick="document.getElementById('fileRes3').click()">
-            <span style="font-size: 10px; font-weight: 700; color: var(--text-muted);">Foto Cierre 3</span>
-            <input type="file" id="fileRes3" accept="image/*" capture="environment" style="display:none;" onchange="previewFoto(this, 'prevRes3')">
-            <img id="prevRes3" class="photo-preview">
-          </div>
-        </div>
-      </div>
+    <input type="hidden" id="recTicketId">
+    <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
+      Esta acción cerrará el reporte con estatus <strong>Rechazado</strong>. Es obligatorio documentar el motivo técnico o operativo.
+    </p>
 
-      <div class="col-12" style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px;">
-        <button type="button" class="btn-submit" style="background: #64748b; height: 36px; width: auto; padding: 0 14px; margin-top:0;" onclick="cerrarModal('modalResolver')">Cancelar</button>
-        <button type="button" class="btn-submit" id="btnGuardarResolver" style="background:var(--flujo-bajo); height: 36px; width: auto; padding: 0 18px; margin-top:0;" onclick="guardarResolucionTicket()">
-          <span>📤</span> Entregar para Validación
-        </button>
-      </div>
+    <div class="form-group" style="margin-bottom: 16px;">
+      <label class="form-label" style="color: var(--flujo-alto);">Motivo del Rechazo *</label>
+      <textarea id="recMotivoInput" placeholder="Ej. No compete a Mantenimiento (corresponde a Sistemas), duplicado, o falta de presupuesto autorizado..."></textarea>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 8px;">
+      <button type="button" class="btn-submit" style="background: #64748b; height: 36px; width: auto; padding: 0 14px; margin:0;" onclick="cerrarModal('modalRechazar')">Cancelar</button>
+      <button type="button" class="btn-submit" id="btnConfirmarRechazo" style="background:var(--flujo-alto); height: 36px; width: auto; padding: 0 18px; margin:0;" onclick="guardarRechazoIncidencia()">
+        <span>🚫</span> Confirmar Rechazo
+      </button>
     </div>
   </div>
 </div>
 
-<!-- MODAL 3: EVALUACIÓN DE SATISFACCIÓN (EL CLIENTE INTERNO CIERRA O RECHAZA) -->
-<div class="modal-overlay" id="modalEvaluacion">
-  <div class="modal-box">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-      <h3 style="font-size: 13px; color: var(--primary); text-transform: uppercase;">Validación de Entrega de Trabajo</h3>
-      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalEvaluacion')">✕</button>
-    </div>
-
-    <input type="hidden" id="evalTicketId">
-    
-    <!-- GUÍA CLARA Y EMPÁTICA DE CALIFICACIÓN -->
-    <div style="background:rgba(237, 242, 249, 0.7); border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:11px; color:#1e40af; line-height:1.4;">
-      <strong>Guía de Evaluación:</strong>
-      <ul style="margin-left: 16px; margin-top: 4px;">
-        <li>⭐⭐⭐⭐⭐ <strong>Excelente:</strong> Trabajo realizado en tiempo y con acabados óptimos.</li>
-        <li>⭐⭐⭐ / ⭐⭐⭐⭐ <strong>Aceptable con Observaciones:</strong> El problema quedó resuelto, pero existen detalles menores por mejorar.</li>
-        <li>⭐ / ⭐⭐ <strong>Requiere Re-trabajo:</strong> El resultado no resolvió la falla o no cumple estándares de calidad. Se solicitará corrección y se notificará a Dirección.</li>
-      </ul>
-    </div>
-
-    <!-- SELECTOR DE ESTRELLAS -->
-    <div style="text-align: center; margin-bottom: 12px;">
-      <div class="star-rating" id="contenedorEstrellas">
-        <span onclick="seleccionarEstrella(1)">★</span>
-        <span onclick="seleccionarEstrella(2)">★</span>
-        <span onclick="seleccionarEstrella(3)">★</span>
-        <span onclick="seleccionarEstrella(4)">★</span>
-        <span onclick="seleccionarEstrella(5)">★</span>
-      </div>
-      <div id="lblDiagnosticoEstrellas" style="font-size: 11px; font-weight: 700; color: var(--text-muted);">Selecciona de 1 a 5 estrellas</div>
-    </div>
-
-    <div class="form-grid">
-      <div class="col-12 form-group hidden" id="boxRetroComentario">
-        <label class="form-label" id="lblRetroComentario">Comentario / Observaciones *</label>
-        <textarea id="evalComentario" placeholder="Describe detalladamente qué faltó o por qué requiere corrección..."></textarea>
-      </div>
-
-      <!-- FOTO EVIDENCIA DE QUEJA (SOLO 1 O 2 ESTRELLAS) -->
-      <div class="col-12 hidden" id="boxFotoQueja">
-        <label class="form-label" style="color: var(--flujo-alto); font-weight: 800;">Evidencia de Trabajo Deficiente (Foto Obligatoria) *</label>
-        <div class="photo-upload-box" style="border-color:#fca5a5; background:var(--flujo-alto-soft); margin-top:4px;" onclick="document.getElementById('fileQueja').click()">
-          <span style="font-size: 10px; font-weight: 700; color: var(--flujo-alto);">Tomar Foto del Problema No Resuelto *</span>
-          <input type="file" id="fileQueja" accept="image/*" capture="environment" style="display:none;" onchange="previewFoto(this, 'prevQueja')">
-          <img id="prevQueja" class="photo-preview">
-        </div>
-      </div>
-
-      <div class="col-12" style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
-        <button type="button" class="btn-submit" style="background: #64748b; height: 36px; width: auto; padding: 0 14px; margin-top:0;" onclick="cerrarModal('modalEvaluacion')">Cancelar</button>
-        <button type="button" class="btn-submit" id="btnGuardarEvaluacion" style="height: 36px; width: auto; padding: 0 18px; margin-top:0;" onclick="guardarEvaluacionSolicitante()">
-          <span>✓</span> Confirmar Calificación
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL 4: REGISTRAR RE-TRABAJO (SOLO MTTO) -->
-<div class="modal-overlay" id="modalRetrabajo">
-  <div class="modal-box">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-      <h3 style="font-size: 13px; color: var(--flujo-alto); text-transform: uppercase;">Corrección y Re-trabajo de Incidencia</h3>
-      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalRetrabajo')">✕</button>
-    </div>
-
-    <input type="hidden" id="retTicketId">
-    <div class="form-grid">
-      <div class="col-6 form-group">
-        <label class="form-label">Nueva Fecha Compromiso Re-trabajo *</label>
-        <input type="date" id="retFechaCompromiso" required>
-      </div>
-      <div class="col-6 form-group">
-        <label class="form-label">Costo Adicional Re-trabajo (MXN) *</label>
-        <input type="number" id="retCosto" placeholder="0.00" min="0" step="0.01">
-      </div>
-      <div class="col-12 form-group">
-        <label class="form-label">Notas de Corrección Ejecutada *</label>
-        <textarea id="retNotas" placeholder="Explica las reparaciones adicionales efectuadas..."></textarea>
-      </div>
-      <div class="col-12">
-        <label class="form-label" style="color: var(--flujo-bajo);">Nueva Foto de Evidencia Corregida *</label>
-        <div class="photo-upload-box" onclick="document.getElementById('fileRetrabajo').click()">
-          <span style="font-size: 10px; font-weight: 700; color: var(--text-muted);">Foto de Solución Final *</span>
-          <input type="file" id="fileRetrabajo" accept="image/*" capture="environment" style="display:none;" onchange="previewFoto(this, 'prevRetrabajo')">
-          <img id="prevRetrabajo" class="photo-preview">
-        </div>
-      </div>
-
-      <div class="col-12" style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
-        <button type="button" class="btn-submit" style="background: #64748b; height: 36px; width: auto; padding: 0 14px; margin-top:0;" onclick="cerrarModal('modalRetrabajo')">Cancelar</button>
-        <button type="button" class="btn-submit" id="btnGuardarRetrabajo" style="background:var(--flujo-alto); height: 36px; width: auto; padding: 0 18px; margin-top:0;" onclick="guardarRetrabajoMtto()">
-          <span>🔄</span> Re-entregar Trabajo
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL 5: EXPEDIENTE COMPLETO (EL OJO) -->
+<!-- MODAL 3: VISOR DE EXPEDIENTE COMPLETO (EL OJO) -->
 <div class="modal-overlay" id="modalExpediente">
-  <div class="modal-box" style="max-width: 620px;">
+  <div class="modal-box" style="max-width: 600px;">
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 12px;">
       <div>
-        <h3 style="font-size: 14px; color: var(--primary); text-transform: uppercase;" id="expAgenciaArea">Expediente de Incidencia</h3>
-        <span style="font-size: 10px; color: var(--text-muted);" id="expFechaFolio"></span>
+        <h3 style="font-size: 14px; color: var(--primary); text-transform: uppercase;" id="expTituloHeader">Detalle de Levantamiento</h3>
+        <span style="font-size: 10px; color: var(--text-muted);" id="expSubHeader"></span>
       </div>
       <button type="button" style="border:none; background:none; font-size:18px; cursor:pointer;" onclick="cerrarModal('modalExpediente')">✕</button>
     </div>
@@ -619,92 +405,128 @@
     <div style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: wrap;">
       <span id="expBadgeEstatus" class="status-badge"></span>
       <span id="expBadgeFlujo" style="font-size: 11px; font-weight: 800;"></span>
-      <span id="expBadgeAtraso" class="atraso-pill hidden"></span>
-      <span id="expBadgeCalificacion" style="font-size: 11px; font-weight: 800; color: #f59e0b;"></span>
+      <span id="expPillClickUp" class="folio-pill hidden"></span>
     </div>
 
     <div style="background: var(--accent-soft); border: 1px solid #bfdbfe; border-radius: var(--radius-sm); padding: 10px; margin-bottom: 12px; font-size: 11px; color: #1e40af;">
-      <strong>Reportado por:</strong> <span id="expReportante">--</span> | <strong>Puesto:</strong> <span id="expPuesto">--</span> | <strong>Tel:</strong> <span id="expTel">--</span>
+      <strong>Reportado por:</strong> <span id="expReportante">--</span> | <strong>Área:</strong> <span id="expPuesto">--</span> | <strong>Tel:</strong> <span id="expTel">--</span>
     </div>
 
     <div style="background: rgba(248, 250, 252, 0.7); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 12px;">
-      <div style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Descripción de la Falla</div>
+      <div style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Descripción Técnica de la Falla</div>
       <div style="font-size: 12px; color: var(--text-main); line-height: 1.4;" id="expDescripcion"></div>
-      <div style="font-size: 11px; color: var(--text-muted); font-style: italic; margin-top: 4px;" id="expComentarios"></div>
+      <div style="font-size: 11px; color: var(--text-muted); font-style: italic; margin-top: 6px;" id="expComentarios"></div>
     </div>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; font-size: 11px;">
-      <div style="background:#fff; border:1px solid var(--border-subtle); padding:10px; border-radius:var(--radius-sm);">
-        <span style="font-weight:700; color:var(--text-muted);">Asignación y Tiempos:</span><br>
-        👤 Técnico: <strong id="expResponsable">--</strong><br>
-        📅 Compromiso: <strong id="expCompromiso">--</strong><br>
-        ⏱️ Tiempo Total: <strong id="expTiempoTotal" style="color:var(--primary);">--</strong>
-      </div>
-      <div style="background:#fff; border:1px solid var(--border-subtle); padding:10px; border-radius:var(--radius-sm);">
-        <span style="font-weight:700; color:var(--text-muted);">Finanzas:</span><br>
-        💰 Cotizado: <span id="expCotizado">$0.00</span><br>
-        💵 Real: <span id="expReal">$0.00</span><br>
-        🔄 Re-trabajo: <span id="expRetrabajoCost">$0.00</span><br>
-        <strong style="color:var(--primary);">Total Acumulado: <span id="expTotalAcum">$0.00</span></strong>
-      </div>
+    <!-- CAJA DE RECHAZO SI APLICA -->
+    <div id="expBoxRechazo" class="hidden" style="background: var(--flujo-alto-soft); border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 12px;">
+      <div style="font-size: 10px; font-weight: 800; color: var(--flujo-alto); text-transform: uppercase; margin-bottom: 2px;">Dictamen de Rechazo por Mantenimiento:</div>
+      <div style="font-size: 12px; color: #991b1b; font-weight: 600;" id="expTextoRechazo"></div>
     </div>
 
-    <div style="margin-bottom: 12px;">
-      <div style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">1. Evidencia Fotográfica Inicial</div>
+    <div>
+      <div style="font-size: 10px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px;">Evidencia Fotográfica del Levantamiento</div>
       <div class="deck-photos" id="expFotosReporte"></div>
     </div>
 
-    <div style="margin-bottom: 12px;">
-      <div style="font-size: 10px; font-weight: 800; color: var(--flujo-bajo); text-transform: uppercase; margin-bottom: 6px;">2. Solución Preliminar Mtto</div>
-      <div class="deck-photos" id="expFotosCierre"></div>
-      <div style="font-size: 10px; color: var(--text-muted); margin-top: 2px;" id="expFechaHoraCierre"></div>
-    </div>
-
-    <div style="margin-bottom: 12px;" id="boxExpQuejaVisual">
-      <div style="font-size: 10px; font-weight: 800; color: var(--flujo-alto); text-transform: uppercase; margin-bottom: 6px;">3. Queja y Evidencia de Trabajo Deficiente</div>
-      <div style="font-size: 11px; color:#b91c1c; font-style:italic; margin-bottom:4px;" id="expTextoQueja"></div>
-      <div class="deck-photos" id="expFotosQueja"></div>
-    </div>
-
-    <div style="margin-bottom: 12px;" id="boxExpRetrabajoVisual">
-      <div style="font-size: 10px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 6px;">4. Solución Definitiva de Re-trabajo</div>
-      <div style="font-size: 11px; color:#1d4ed8; font-style:italic; margin-bottom:4px;" id="expTextoRetrabajo"></div>
-      <div class="deck-photos" id="expFotosRetrabajo"></div>
-    </div>
-
-    <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
-      <button type="button" class="btn-submit" style="background:#64748b; height:32px; width:auto; padding:0 16px; margin:0; font-size:11px;" onclick="cerrarModal('modalExpediente')">Cerrar</button>
+    <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
+      <button type="button" class="btn-submit" style="background:#64748b; height:34px; width:auto; padding:0 18px; margin:0; font-size:11px;" onclick="cerrarModal('modalExpediente')">Cerrar</button>
     </div>
   </div>
 </div>
 
-<!-- SIDEBAR IZQUIERDA -->
+<!-- MODAL 4: ALTA DE NUEVO USUARIO (SOLO ADMIN) -->
+<div class="modal-overlay" id="modalNuevoUsuario">
+  <div class="modal-box" style="max-width: 500px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+      <h3 style="font-size: 14px; color: var(--primary); text-transform: uppercase;">Registrar Nuevo Acceso</h3>
+      <button type="button" style="border:none; background:none; font-size:16px; cursor:pointer;" onclick="cerrarModal('modalNuevoUsuario')">✕</button>
+    </div>
+
+    <form id="formNuevoUsuario" onsubmit="event.preventDefault(); guardarNuevoUsuarioPadron();">
+      <div class="form-grid">
+        <div class="col-12 form-group">
+          <label class="form-label">Nombre Completo *</label>
+          <input type="text" id="usrNombre" required placeholder="Ej. Roberto Gómez">
+        </div>
+        <div class="col-6 form-group">
+          <label class="form-label">Correo Corporativo *</label>
+          <input type="email" id="usrEmail" required placeholder="ejemplo@avasa.com.mx">
+        </div>
+        <div class="col-6 form-group">
+          <label class="form-label">Teléfono / WhatsApp (Opcional)</label>
+          <input type="text" id="usrTelefono" placeholder="9990000000">
+        </div>
+        <div class="col-4 form-group">
+          <label class="form-label">Área *</label>
+          <select id="usrArea" required>
+            <option value="">Seleccione...</option>
+            <option value="Mtto">Mtto</option>
+            <option value="Calidad">Calidad</option>
+            <option value="Coorp">Coorp</option>
+            <option value="Ventas">Ventas</option>
+            <option value="Refacciones">Refacciones</option>
+            <option value="Servicio">Servicio</option>
+            <option value="Admin">Admin</option>
+            <option value="RH">RH</option>
+            <option value="BDC">BDC</option>
+          </select>
+        </div>
+        <div class="col-4 form-group">
+          <label class="form-label">Distribuidora *</label>
+          <select id="usrDist" required>
+            <option value="">Seleccione...</option>
+            <option value="GrupoCER">GrupoCER</option>
+            <option value="Automaya">Automaya</option>
+            <option value="Caribe">Caribe</option>
+            <option value="Chetumal">Chetumal</option>
+            <option value="Millenium">Millenium</option>
+          </select>
+        </div>
+        <div class="col-4 form-group">
+          <label class="form-label">Rol Interfaz *</label>
+          <select id="usrRol" required>
+            <option value="Operativo">Operativo</option>
+            <option value="Mtto">Mtto</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px;">
+        <button type="button" class="btn-submit" style="background: #64748b; height: 38px; width: auto; padding: 0 14px; margin:0;" onclick="cerrarModal('modalNuevoUsuario')">Cancelar</button>
+        <button type="submit" class="btn-submit" id="btnGuardarUsuario" style="height: 38px; width: auto; padding: 0 18px; margin:0;">
+          <span>💾</span> Guardar Acceso
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SIDEBAR IZQUIERDA (3 PESTAÑAS) -->
 <aside class="app-sidebar">
   <div class="sidebar-brand">
     <img src="logo-grupocer.png" alt="Grupo CER" onerror="this.style.display='none'">
-    <h2>Mantenimiento CER</h2>
+    <h2>Calidad & Mtto CER</h2>
   </div>
 
-  <div class="sidebar-user" id="boxPerfilUsuario">
+  <div class="sidebar-user">
     <span class="user-name" id="sbNombreUsuario">Cargando...</span>
     <span class="user-meta" id="sbAreaUsuario">Puesto</span>
   </div>
 
   <nav class="sidebar-nav">
-    <div class="nav-label">General</div>
+    <div class="nav-label">Operación</div>
     <button type="button" class="nav-btn active" data-view="captura" onclick="cambiarVista('captura')">
-      <span>📷</span> Levantar Reporte
+      <span>📷</span> Levantar Incidencia
     </button>
-    <button type="button" class="nav-btn" data-view="consulta" onclick="cambiarVista('consulta')">
-      <span>🔍</span> Consultar Existentes
+    <button type="button" class="nav-btn" data-view="bitacora" onclick="cambiarVista('bitacora')">
+      <span>📋</span> Bitácora / Consulta
     </button>
 
-    <div class="nav-label" id="lblNavGestion" style="margin-top: 6px;">Gestión y Control</div>
-    <button type="button" class="nav-btn" id="btnNavConsola" data-view="consola" onclick="cambiarVista('consola')">
-      <span>🔧</span> Consola de Trabajo
-    </button>
-    <button type="button" class="nav-btn" id="btnNavDashboard" data-view="dashboard" onclick="cambiarVista('dashboard')">
-      <span>📊</span> Dashboard Ejecutivo
+    <div class="nav-label" id="lblNavAdmin" style="margin-top: 8px;">Administración</div>
+    <button type="button" class="nav-btn hidden" id="btnNavAccesos" data-view="accesos" onclick="cambiarVista('accesos')">
+      <span>🔐</span> Padrón de Accesos
     </button>
   </nav>
 
@@ -717,21 +539,22 @@
 <main class="app-main">
 
   <!-- ========================================== -->
-  <!-- VISTA 1: LEVANTAR REPORTE                  -->
+  <!-- PESTAÑA 1: LEVANTAR INCIDENCIA             -->
   <!-- ========================================== -->
   <div id="viewCaptura" class="view-section">
     <div class="glass-canvas">
       <div class="header-branding">
         <img src="logo-grupocer.png" alt="Grupo CER" onerror="this.style.display='none'">
         <h1>Levantamiento de Incidencia</h1>
-        <p>Reporte ágil y directo. Las evidencias fotográficas se procesan en la nube para atención inmediata.</p>
+        <p>Repositorio centralizado de reportes físicos para seguimiento y mapeo en ClickUp.</p>
       </div>
 
       <form id="formReporte" onsubmit="event.preventDefault(); guardarNuevoReporte();">
+        <!-- SECCIÓN 1: SOLICITANTE -->
         <div class="section-card" style="padding-top:0; margin-top:0; border-top:none;">
           <div class="section-header">
             <div class="section-num">1</div>
-            <div class="section-title">Datos del Solicitante (Bloqueados por Padrón)</div>
+            <div class="section-title">Datos del Solicitante</div>
           </div>
           <div class="form-grid">
             <div class="col-4 form-group">
@@ -749,68 +572,79 @@
           </div>
         </div>
 
+        <!-- SECCIÓN 2: UBICACIÓN Y ÁREA AFECTADA -->
         <div class="section-card">
           <div class="section-header">
             <div class="section-num">2</div>
-            <div class="section-title">Ubicación de la Incidencia</div>
+            <div class="section-title">Ubicación y Clasificación del Daño</div>
           </div>
           <div class="form-grid">
             <div class="col-6 form-group">
-              <label class="form-label">Razón Social / Distribuidora *</label>
-              <select id="repDistribuidora" required onchange="filtrarAgenciasPorDistribuidora(this.value)">
+              <label class="form-label">Razón Social *</label>
+              <select id="repDistribuidora" required onchange="filtrarAgenciasCaptura(this.value)">
                 <option value="">Seleccione Razón Social...</option>
                 <option value="Automaya">Automaya</option>
-                <option value="Caribe">Automotriz Caribe</option>
-                <option value="Chetumal">Chetumal Automotores</option>
-                <option value="Millenium">Millenium Motors (Mitsubishi)</option>
-                <option value="GrupoCER">Corporativo / Grupo CER</option>
+                <option value="Caribe">Caribe</option>
+                <option value="Chetumal">Chetumal</option>
+                <option value="Millenium">Millenium</option>
+                <option value="GrupoCER">GrupoCER</option>
               </select>
             </div>
             <div class="col-6 form-group">
-              <label class="form-label">Agencia / Sucursal Específica *</label>
+              <label class="form-label">Agencia *</label>
               <select id="repAgencia" required>
-                <option value="">Seleccione Sucursal...</option>
+                <option value="">Seleccione Agencia...</option>
               </select>
             </div>
             <div class="col-6 form-group">
-              <label class="form-label">Departamento Afectado *</label>
-              <select id="repDpto" required>
-                <option value="">Seleccione...</option>
-                <option value="Ventas / Showroom">Ventas / Showroom</option>
+              <label class="form-label">Área Afectada *</label>
+              <select id="repAreaAfectada" required>
+                <option value="">Seleccione Área...</option>
+                <option value="Ventas">Ventas</option>
                 <option value="Servicio">Servicio</option>
                 <option value="Refacciones">Refacciones</option>
-                <option value="Hojalatería y Pintura (HyP)">Hojalatería y Pintura (HyP)</option>
-                <option value="Administración / Finanzas">Administración / Finanzas</option>
+                <option value="Comedor">Comedor</option>
+                <option value="Admin">Admin</option>
+                <option value="Calidad">Calidad</option>
+                <option value="HyP">HyP</option>
+                <option value="Sala de Juntas">Sala de Juntas</option>
+                <option value="Bodega Limpieza">Bodega Limpieza</option>
+                <option value="Sistemas">Sistemas</option>
                 <option value="BDC">BDC</option>
-                <option value="Calidad / Procesos">Calidad / Procesos</option>
-                <option value="Sistemas / TI">Sistemas / TI</option>
-                <option value="Dirección General">Dirección General</option>
+                <option value="Baño de clientes">Baño de clientes</option>
+                <option value="Semi nuevos">Semi nuevos</option>
               </select>
             </div>
             <div class="col-6 form-group">
-              <label class="form-label">Área Específica (Ubicación física) *</label>
-              <input type="text" id="repArea" required placeholder="Ej. Baño de clientes showroom, Bahía 3...">
+              <label class="form-label">Detalle de Área (Ubicación exacta) *</label>
+              <input type="text" id="repDetalleArea" required placeholder="Ej. Baño de hombres, Bahía 4, Pasillo central...">
             </div>
-            <div class="col-12 form-group">
-              <label class="form-label">Tipo de Daño / Clasificación *</label>
-              <select id="repTipo" required>
-                <option value="">Seleccione Tipo...</option>
+            <div class="col-6 form-group">
+              <label class="form-label">Tipo de Daño *</label>
+              <select id="repTipoDano" required onchange="verificarTipoOtro(this.value)">
+                <option value="">Seleccione Tipo de Daño...</option>
                 <option value="Eléctrico / Iluminación">Eléctrico / Iluminación</option>
                 <option value="Pintura y Acabados">Pintura y Acabados</option>
                 <option value="Pisos y Plafones">Pisos y Plafones</option>
                 <option value="Cerrajería y Cancelería">Cerrajería y Cancelería</option>
                 <option value="Plomería y Sanitarios">Plomería y Sanitarios</option>
                 <option value="Imagen / Señalética">Imagen / Señalética</option>
-                <option value="Mobiliario / Otro">Mobiliario / Otro</option>
+                <option value="Otro">Otro</option>
               </select>
+            </div>
+            <!-- CAMPO CONDICIONAL SI ELIGE "OTRO" -->
+            <div class="col-6 form-group hidden" id="boxTipoOtro">
+              <label class="form-label" style="color: var(--accent);">Especifique el Tipo de Daño *</label>
+              <input type="text" id="repTipoOtroInput" placeholder="Describe el tipo de daño...">
             </div>
           </div>
         </div>
 
+        <!-- SECCIÓN 3: NIVEL DE IMPACTO -->
         <div class="section-card">
           <div class="section-header">
             <div class="section-num">3</div>
-            <div class="section-title">Nivel de Impacto Comercial (Flujo de Clientes)</div>
+            <div class="section-title">Nivel de Impacto (Flujo de Clientes)</div>
           </div>
 
           <input type="hidden" id="valorFlujo" value="Alto">
@@ -854,6 +688,7 @@
           </div>
         </div>
 
+        <!-- SECCIÓN 4: DESCRIPCIÓN Y EVIDENCIA -->
         <div class="section-card">
           <div class="section-header">
             <div class="section-num">4</div>
@@ -865,13 +700,13 @@
               <textarea id="repDescripcion" required placeholder="Explica detalladamente la falla observada..."></textarea>
             </div>
             <div class="col-12 form-group">
-              <label class="form-label">Notas Adicionales (Opcional)</label>
+              <label class="form-label">Comentarios Adicionales (Opcional)</label>
               <input type="text" id="repComentarios" placeholder="Horarios de acceso, referencias...">
             </div>
 
             <div class="col-4 photo-upload-box" onclick="document.getElementById('fileInc1').click()">
               <span style="font-size: 10px; font-weight: 700; color: var(--primary);">Foto Inicial 1 *</span>
-              <input type="file" id="fileInc1" accept="image/*" capture="environment" style="display:none;" required onchange="previewFoto(this, 'prevInc1')">
+              <input type="file" id="fileInc1" accept="image/*" capture="environment" style="display:none;" onchange="previewFoto(this, 'prevInc1')">
               <img id="prevInc1" class="photo-preview">
             </div>
             <div class="col-4 photo-upload-box" onclick="document.getElementById('fileInc2').click()">
@@ -888,54 +723,123 @@
         </div>
 
         <button type="submit" class="btn-submit" id="btnEnviarReporte">
-          <span>📤</span> Enviar Reporte de Incidencia
+          <span>📤</span> Registrar Incidencia
         </button>
       </form>
     </div>
   </div>
 
   <!-- ========================================== -->
-  <!-- VISTA 2: CONSULTAR EXISTENTES              -->
+  <!-- PESTAÑA 2: BITÁCORA / CONSULTA (VIVA)      -->
   <!-- ========================================== -->
-  <div id="viewConsulta" class="view-section hidden">
+  <div id="viewBitacora" class="view-section hidden">
     <div class="glass-canvas">
-      <div class="header-branding">
-        <img src="logo-grupocer.png" alt="Grupo CER" onerror="this.style.display='none'">
-        <h1>Incidencias Registradas</h1>
-        <p>Consulta las fallas abiertas o evalúa la entrega de los reportes levantados por ti.</p>
+      <div class="header-branding" style="display: flex; justify-content: space-between; align-items: center; text-align: left; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h1>Bitácora Viva de Incidencias</h1>
+          <p>Monitoreo de levantamientos, asignación de folios ClickUp y estatus de atención.</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <!-- BOTÓN DESCARGA CSV SIN ASIGNAR (EXCLUSIVO MTTO Y ADMIN) -->
+          <button type="button" id="btnDescargarSinAsignar" class="btn-submit hidden" style="width: auto; height: 36px; padding: 0 14px; font-size: 11px; margin: 0; background: #059669;" onclick="descargarCSVSinAsignar()">
+            📥 Descargar Sin Asignar (CSV)
+          </button>
+          <button type="button" class="btn-submit" style="width: auto; height: 36px; padding: 0 14px; font-size: 11px; margin: 0;" onclick="cargarBitacoraIncidencias()">
+            🔄 Actualizar
+          </button>
+        </div>
       </div>
 
-      <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center;">
-        <button type="button" id="btnFiltroMisReportes" class="btn-submit" style="width: auto; height: 38px; padding: 0 16px; margin: 0; background: rgba(255, 255, 255, 0.8); color: var(--primary); border: 1px solid var(--border-strong);" onclick="toggleMisReportes()">
-          👤 Ver Solo Mis Reportes
-        </button>
-        <select id="filtroConsultaDistribuidora" style="flex: 1; min-width: 180px; height: 38px;" onchange="filtrarConsultaPublicaEnVivo()">
-          <option value="TODAS">Todas las Razones Sociales</option>
-          <option value="Automaya">Automaya</option>
-          <option value="Caribe">Automotriz Caribe</option>
-          <option value="Chetumal">Chetumal Automotores</option>
-          <option value="Millenium">Millenium Motors</option>
-        </select>
-        <input type="text" id="busquedaConsultaTexto" placeholder="🔍 Buscar por palabra clave en Área o Falla..." 
-               style="flex: 2; min-width: 220px; height: 38px;" oninput="filtrarConsultaPublicaEnVivo()">
+      <!-- INDICADORES RÁPIDOS -->
+      <div class="kpi-container">
+        <div class="kpi-card" style="border-left: 4px solid #dc2626;">
+          <span class="kpi-title">Sin Atender (Por Mapear)</span>
+          <span class="kpi-value" id="kpiBitSinAtender" style="color: #b91c1c;">0</span>
+          <span class="kpi-subtext">Sin folio ClickUp</span>
+        </div>
+        <div class="kpi-card" style="border-left: 4px solid #4338ca;">
+          <span class="kpi-title">En Proceso (ClickUp)</span>
+          <span class="kpi-value" id="kpiBitEnProceso" style="color: #4338ca;">0</span>
+          <span class="kpi-subtext">Con folio asignado</span>
+        </div>
+        <div class="kpi-card" style="border-left: 4px solid #64748b;">
+          <span class="kpi-title">Rechazados</span>
+          <span class="kpi-value" id="kpiBitRechazados" style="color: #475569;">0</span>
+          <span class="kpi-subtext">Cerrados con dictamen</span>
+        </div>
+        <div class="kpi-card" style="border-left: 4px solid #059669;">
+          <span class="kpi-title">Concluidos</span>
+          <span class="kpi-value" id="kpiBitConcluidos" style="color: #059669;">0</span>
+          <span class="kpi-subtext">Terminados en ClickUp</span>
+        </div>
       </div>
 
+      <!-- PANEL DE FILTROS MULTICRITERIO SIMULTÁNEOS -->
+      <div class="filter-panel">
+        <div class="filter-row">
+          <button type="button" id="btnFiltroMisReportes" class="btn-submit" style="width: auto; height: 38px; padding: 0 14px; margin: 0; font-size: 11px; background: #ffffff; color: var(--primary); border: 1px solid var(--border-strong);" onclick="toggleMisReportes()">
+            👤 Mis Reportes
+          </button>
+
+          <select id="filBitDist" onchange="actualizarFiltroAgenciasBitacora(); aplicarFiltrosBitacora();">
+            <option value="TODAS">Razón Social: Todas</option>
+            <option value="Automaya">Automaya</option>
+            <option value="Caribe">Caribe</option>
+            <option value="Chetumal">Chetumal</option>
+            <option value="Millenium">Millenium</option>
+            <option value="GrupoCER">GrupoCER</option>
+          </select>
+
+          <select id="filBitAgencia" onchange="aplicarFiltrosBitacora()">
+            <option value="TODAS">Agencia: Todas</option>
+            <option value="Montejo">Montejo</option>
+            <option value="Itzáes">Itzáes</option>
+            <option value="Valladolid">Valladolid</option>
+            <option value="Cancún">Cancún</option>
+            <option value="Playa del Carmen">Playa del Carmen</option>
+            <option value="Chetumal Matriz">Chetumal Matriz</option>
+            <option value="Millenium Matriz">Millenium Matriz</option>
+            <option value="Oficinas Corporativas">Oficinas Corporativas</option>
+          </select>
+
+          <select id="filBitEstatus" onchange="aplicarFiltrosBitacora()">
+            <option value="TODOS">Estatus: Todos</option>
+            <option value="Sin atender">Sin atender</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Rechazado">Rechazado</option>
+            <option value="Concluido">Concluido</option>
+          </select>
+
+          <select id="filBitFlujo" onchange="aplicarFiltrosBitacora()">
+            <option value="TODOS">Flujo: Todos</option>
+            <option value="Alto">🚨 Flujo Alto</option>
+            <option value="Medio">⚙️ Flujo Medio</option>
+            <option value="Bajo">✨ Flujo Bajo</option>
+          </select>
+        </div>
+
+        <div class="filter-row">
+          <input type="text" id="filBitTexto" placeholder="🔍 Buscar por palabra clave en área, detalle, descripción, solicitante o folio ClickUp..." oninput="aplicarFiltrosBitacora()">
+        </div>
+      </div>
+
+      <!-- TABLA MAESTRA DE BITÁCORA -->
       <div class="table-container">
-        <table class="modern-table" id="tblConsultaPublica">
+        <table class="modern-table" id="tblBitacora">
           <thead>
             <tr>
               <th>Fecha</th>
-              <th>Distribuidora</th>
-              <th>Área / Falla</th>
+              <th>Razón Social / Agencia</th>
+              <th>Área y Detalle</th>
+              <th>Flujo</th>
               <th>Solicitante</th>
               <th>Estatus</th>
-              <th>Compromiso</th>
-              <th style="text-align:center;">Evaluar</th>
-              <th style="width:36px; text-align:center;">Ver</th>
+              <th>Folio ClickUp</th>
+              <th style="text-align:center;">Acciones</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td colspan="8" class="text-center" style="padding:18px; color:var(--text-muted);">Cargando...</td></tr>
+            <tr><td colspan="8" style="text-align:center; padding:18px; color:var(--text-muted);">Cargando bitácora...</td></tr>
           </tbody>
         </table>
       </div>
@@ -943,144 +847,49 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- VISTA 3: CONSOLA DE TRABAJO (MTTO / ADMIN) -->
+  <!-- PESTAÑA 3: PADRÓN DE ACCESOS (SOLO ADMIN)  -->
   <!-- ========================================== -->
-  <div id="viewConsola" class="view-section hidden">
+  <div id="viewAccesos" class="view-section hidden">
     <div class="glass-canvas">
-      <div class="header-branding" style="display: flex; justify-content: space-between; align-items: center; text-align: left;">
+      <div class="header-branding" style="display: flex; justify-content: space-between; align-items: center; text-align: left; flex-wrap: wrap; gap: 10px;">
         <div>
-          <h1>Consola Operativa de Mantenimiento</h1>
-          <p>Organiza la atención seleccionando directamente la pestaña del estatus correspondiente.</p>
+          <h1>Padrón de Usuarios y Accesos</h1>
+          <p>Administración exclusiva de permisos por razón social y rol operativo.</p>
         </div>
-        <button type="button" class="btn-submit" style="width: auto; height: 36px; padding: 0 14px; font-size: 11px; margin-top: 0;" onclick="cargarConsolaMtto()">
-          🔄 Actualizar
+        <button type="button" class="btn-submit" style="width: auto; height: 38px; padding: 0 16px; font-size: 12px; margin: 0;" onclick="abrirModalNuevoUsuario()">
+          ➕ Agregar Usuario
         </button>
       </div>
 
-      <!-- BOTONERA DE PESTAÑAS (TABS) POR ESTATUS -->
-      <div class="tabs-estatus-container" id="tabsConsolaEstatus">
-        <button type="button" class="tab-btn active" onclick="seleccionarTabEstatus('TODOS', this)">
-          Todos <span class="tab-badge" id="badgeTabTodos">0</span>
-        </button>
-        <button type="button" class="tab-btn" onclick="seleccionarTabEstatus('Sin empezar', this)">
-          Sin empezar <span class="tab-badge" id="badgeTabSinEmp">0</span>
-        </button>
-        <button type="button" class="tab-btn" onclick="seleccionarTabEstatus('En proceso', this)">
-          En proceso <span class="tab-badge" id="badgeTabEnProc">0</span>
-        </button>
-        <button type="button" class="tab-btn" onclick="seleccionarTabEstatus('En espera de calificación', this)">
-          En espera de calificación <span class="tab-badge" id="badgeTabEsperando">0</span>
-        </button>
-        <button type="button" class="tab-btn" onclick="seleccionarTabEstatus('En re-trabajo', this)">
-          En re-trabajo <span class="tab-badge" id="badgeTabRetrab">0</span>
-        </button>
-        <button type="button" class="tab-btn" onclick="seleccionarTabEstatus('Concluido', this)">
-          Concluido <span class="tab-badge" id="badgeTabConcluido">0</span>
-        </button>
-      </div>
-
-      <div class="legend-bar">
-        <span style="font-weight:800; color:var(--primary);">Prioridad por Criticidad:</span>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--flujo-alto);"></div> 🚨 Alto (Showroom / Clientes)</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--flujo-medio);"></div> ⚙️ Medio (Operación Interna / Servicio)</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--flujo-bajo);"></div> ✨ Bajo (Estético / Sin Afectación)</div>
-      </div>
-
-      <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
-        <select id="filtroConsolaDist" style="flex: 1; min-width: 180px; height: 38px;" onchange="filtrarDeckEnVivo()">
-          <option value="TODAS">Todas las Razones Sociales</option>
+      <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+        <select id="filUsrDist" style="max-width: 240px; height: 38px;" onchange="filtrarTablaUsuarios()">
+          <option value="TODAS">Distribuidora: Todas</option>
+          <option value="GrupoCER">GrupoCER</option>
           <option value="Automaya">Automaya</option>
-          <option value="Caribe">Automotriz Caribe</option>
-          <option value="Chetumal">Chetumal Automotores</option>
-          <option value="Millenium">Millenium Motors</option>
+          <option value="Caribe">Caribe</option>
+          <option value="Chetumal">Chetumal</option>
+          <option value="Millenium">Millenium</option>
         </select>
-        <input type="text" id="busquedaConsolaTexto" placeholder="🔍 Buscar por palabra clave en la consola..." 
-               style="flex: 2; min-width: 200px; height: 38px;" oninput="filtrarDeckEnVivo()">
+        <input type="text" id="filUsrTexto" placeholder="🔍 Buscar por nombre o correo..." style="flex: 1; height: 38px;" oninput="filtrarTablaUsuarios()">
       </div>
 
-      <div class="deck-grid" id="contenedorDeckMtto"></div>
-    </div>
-  </div>
-
-  <!-- ========================================== -->
-  <!-- VISTA 4: DASHBOARD EJECUTIVO               -->
-  <!-- ========================================== -->
-  <div id="viewDashboard" class="view-section hidden">
-    <div class="glass-canvas">
-      <div class="header-branding">
-        <img src="logo-grupocer.png" alt="Grupo CER" onerror="this.style.display='none'">
-        <h1>Tablero Ejecutivo & Alertas de Mantenimiento</h1>
-        <p>Auditoría de tiempos de ciclo totales, atrasos de compromiso y calidad de resolución.</p>
-      </div>
-
-      <div class="kpi-container">
-        <div class="kpi-card">
-          <span class="kpi-title">Incidencias Totales</span>
-          <span class="kpi-value" id="kpiTotalTickets">0</span>
-          <span class="kpi-subtext" id="kpiDesgloseTickets">0 Sin empezar | 0 Proceso | 0 Concluidas</span>
-        </div>
-        <div class="kpi-card" style="border-left: 4px solid var(--flujo-alto); background: var(--flujo-alto-soft);">
-          <span class="kpi-title" style="color: #b91c1c;">Críticos Sin Empezar</span>
-          <span class="kpi-value" id="kpiAltoFlujoSinEmpezar" style="color: #b91c1c;">0</span>
-          <span class="kpi-subtext" style="color: #b91c1c;">Flujo Alto Sin Asignar</span>
-        </div>
-        <div class="kpi-card" style="border-left: 4px solid var(--accent);">
-          <span class="kpi-title">Tiempo Prom. de Resolución</span>
-          <span class="kpi-value" id="kpiTiempoPromedioResolucion" style="color: var(--accent);">0.0 d</span>
-          <span class="kpi-subtext">Lead Time promedio</span>
-        </div>
-        <div class="kpi-card" style="border-left: 4px solid #f59e0b;">
-          <span class="kpi-title">Satisfacción Promedio</span>
-          <span class="kpi-value" id="kpiSatisfaccionProm" style="color: #d97706;">0.0 ★</span>
-          <span class="kpi-subtext" id="kpiTotalEvaluados">0 calificados</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-title">Gasto Real Acumulado</span>
-          <span class="kpi-value" id="kpiGastoTotal">$0.00 MXN</span>
-          <span class="kpi-subtext" id="kpiEstimadoVsReal">Cotizado: $0.00 MXN</span>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <div class="section-header" style="justify-content: space-between; flex-wrap: wrap;">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <div class="section-num">📋</div>
-            <div class="section-title">Registro Maestro de Mantenimiento</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <label class="form-label" style="margin:0;">Filtrar:</label>
-            <select id="filtroDashboardEstatus" style="width: 190px; height: 34px; font-size:11px;" onchange="filtrarDashboardTabla()">
-              <option value="TODOS">Todos los estatus</option>
-              <option value="Sin empezar">Sin empezar</option>
-              <option value="En proceso">En proceso</option>
-              <option value="En espera de calificación">En espera de calificación</option>
-              <option value="En re-trabajo">En re-trabajo</option>
-              <option value="Concluido">Concluido</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="table-container">
-          <table class="modern-table" id="tblDashboardMtto">
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Distribuidora</th>
-                <th>Área / Falla</th>
-                <th>Solicitante</th>
-                <th>Estatus</th>
-                <th>Tiempos (Ciclo / Atraso)</th>
-                <th style="text-align: right;">Cotizado</th>
-                <th style="text-align: right;">Costo Total</th>
-                <th style="text-align: center;">Calificación</th>
-                <th style="width:36px; text-align:center;">Ver</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td colspan="10" class="text-center" style="padding:18px; color:var(--text-muted);">Cargando incidencias...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="table-container">
+        <table class="modern-table" id="tblUsuariosPadron">
+          <thead>
+            <tr>
+              <th>nombre_completo</th>
+              <th>email_corporativo</th>
+              <th>telefono</th>
+              <th>área</th>
+              <th>distribuidora</th>
+              <th>rol_interfaz</th>
+              <th style="width: 50px; text-align: center;">Eliminar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="7" style="text-align:center; padding:18px; color:var(--text-muted);">Cargando padrón...</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -1088,12 +897,6 @@
 </main>
 
 <script>
-let ticketsEnMemoria = [];
-let consultaPublicaEnMemoria = [];
-let filtroMisReportesActivo = false;
-let calificacionSeleccionada = 0;
-let estatusTabActual = 'TODOS';
-
 window.onload = function() {
   verificarSesion();
 };
@@ -1129,24 +932,20 @@ function seleccionarCriticidad(card, valor) {
   document.getElementById('valorFlujo').value = valor;
 }
 
-function verificarHolguraFecha(input) {
-  if (!input.value) return;
-  const hoy = new Date();
-  hoy.setHours(0,0,0,0);
-  const seleccion = new Date(input.value + "T00:00:00");
-  const diffTiempo = seleccion.getTime() - hoy.getTime();
-  const diffDias = Math.ceil(diffTiempo / (1000 * 60 * 60 * 24));
-
-  const boxAlerta = document.getElementById("boxAlertaHolgura");
-  if (diffDias > 14) {
-    document.getElementById("lblDiasHolgura").innerText = diffDias;
-    boxAlerta.classList.remove("hidden");
+function verificarTipoOtro(valor) {
+  const box = document.getElementById("boxTipoOtro");
+  const inp = document.getElementById("repTipoOtroInput");
+  if (valor === "Otro") {
+    box.classList.remove("hidden");
+    inp.required = true;
   } else {
-    boxAlerta.classList.add("hidden");
+    box.classList.add("hidden");
+    inp.required = false;
+    inp.value = "";
   }
 }
 
-async function subirImagenASupabase(file, carpeta = "reportes") {
+async function subirImagenASupabase(file, carpeta = "incidencias") {
   if (!file) return null;
   const ext = file.name.split('.').pop();
   const nombreArchivo = `${carpeta}/${Date.now()}_${Math.random().toString(36).substring(7)}.${ext}`;
@@ -1160,17 +959,9 @@ async function subirImagenASupabase(file, carpeta = "reportes") {
   return pubData.publicUrl;
 }
 
-function ordenarPorFlujo(lista) {
-  const peso = { 'Alto': 1, 'Medio': 2, 'Bajo': 3 };
-  return lista.sort((a, b) => {
-    const pA = peso[a.flujo_clientes] || 4;
-    const pB = peso[b.flujo_clientes] || 4;
-    if (pA !== pB) return pA - pB;
-    return new Date(b.fecha_reporte) - new Date(a.fecha_reporte);
-  });
-}
-
-// 0. SESIÓN
+// ==========================================
+// 0. SESIÓN Y PERMISOS POR ROL
+// ==========================================
 function verificarSesion() {
   const guardado = localStorage.getItem("grupocer_mtto_user");
   if (guardado) {
@@ -1202,7 +993,7 @@ async function verificarIdentidadCorreo() {
     if (error) throw error;
 
     if (!data) {
-      alert("El correo " + emailInput + " no está registrado en el padrón de accesos.\nContacta al Administrador del sistema.");
+      alert("El correo " + emailInput + " no está autorizado.\nContacta al Administrador del sistema.");
       btn.disabled = false;
       btn.innerText = "Ingresar al Sistema";
       return;
@@ -1212,7 +1003,7 @@ async function verificarIdentidadCorreo() {
     localStorage.setItem("grupocer_mtto_user", JSON.stringify(data));
     cerrarModal("modalLogin");
     aplicarPerfilEnInterfaz();
-    mostrarToast("Bienvenido", `Identificado como ${data.nombre_completo}`);
+    mostrarToast("Bienvenido", `Sesión iniciada como ${data.nombre_completo}`);
   } catch (err) {
     alert("Error de validación: " + err.message);
     btn.disabled = false;
@@ -1237,19 +1028,22 @@ function aplicarPerfilEnInterfaz() {
   document.getElementById("repEmail").value = usuarioActual.email_corporativo;
 
   const rol = usuarioActual.rol_interfaz;
-  const esMtto = (rol === 'Mtto' || rol === 'Admin');
-  const esDirectivo = (rol === 'Directivo' || rol === 'Admin');
+  const esAdmin = (rol === 'Admin');
+  const esMttoOAdmin = (rol === 'Mtto' || rol === 'Admin');
 
-  document.getElementById("btnNavConsola").classList.toggle("hidden", !esMtto);
-  document.getElementById("btnNavDashboard").classList.toggle("hidden", !esDirectivo);
-  document.getElementById("lblNavGestion").classList.toggle("hidden", !esMtto && !esDirectivo);
+  // Pestaña 3 exclusiva Admin
+  document.getElementById("btnNavAccesos").classList.toggle("hidden", !esAdmin);
+  document.getElementById("lblNavAdmin").classList.toggle("hidden", !esAdmin);
+
+  // Botón descarga CSV sin asignar exclusivo Mtto y Admin
+  document.getElementById("btnDescargarSinAsignar").classList.toggle("hidden", !esMttoOAdmin);
 
   cambiarVista('captura');
 }
 
-function filtrarAgenciasPorDistribuidora(dist) {
+function filtrarAgenciasCaptura(dist) {
   const sel = document.getElementById("repAgencia");
-  sel.innerHTML = '<option value="">Seleccione Sucursal...</option>';
+  sel.innerHTML = '<option value="">Seleccione Agencia...</option>';
 
   if (dist === "Automaya") {
     sel.innerHTML += '<option value="Montejo">Montejo</option><option value="Itzáes">Itzáes</option><option value="Valladolid">Valladolid</option>';
@@ -1264,18 +1058,30 @@ function filtrarAgenciasPorDistribuidora(dist) {
   }
 }
 
-// 1. LEVANTAR REPORTE
+// ==========================================
+// 1. LEVANTAR INCIDENCIA
+// ==========================================
 async function guardarNuevoReporte() {
   const btn = document.getElementById("btnEnviarReporte");
   const file1 = document.getElementById("fileInc1").files[0];
 
   if (!file1) {
-    mostrarToast("Evidencia Requerida", "Debes tomar al menos 1 fotografía de la falla.");
+    mostrarToast("Evidencia Requerida", "Debes adjuntar al menos 1 fotografía de la incidencia.");
     return;
   }
 
+  let tipoFinal = document.getElementById("repTipoDano").value;
+  if (tipoFinal === "Otro") {
+    const customTipo = document.getElementById("repTipoOtroInput").value.trim();
+    if (!customTipo) {
+      alert("Por favor especifica el tipo de daño personalizado.");
+      return;
+    }
+    tipoFinal = `Otro: ${customTipo}`;
+  }
+
   btn.disabled = true;
-  btn.innerText = "Subiendo fotos y registrando...";
+  btn.innerText = "Subiendo fotos y guardando...";
 
   try {
     const urlFoto1 = await subirImagenASupabase(file1, "incidencias");
@@ -1290,9 +1096,10 @@ async function guardarNuevoReporte() {
       reportado_por_email: usuarioActual.email_corporativo,
       reportado_por_telefono: usuarioActual.telefono,
       distribuidora: document.getElementById("repDistribuidora").value,
-      area: `${document.getElementById("repAgencia").value} - ${document.getElementById("repArea").value.trim()}`,
-      dpto_reporte: document.getElementById("repDpto").value,
-      tipo: document.getElementById("repTipo").value,
+      agencia: document.getElementById("repAgencia").value,
+      dpto_reporte: document.getElementById("repAreaAfectada").value,
+      area: document.getElementById("repDetalleArea").value.trim(),
+      tipo: tipoFinal,
       flujo_clientes: document.getElementById("valorFlujo").value,
       descripcion: document.getElementById("repDescripcion").value.trim(),
       comentarios: document.getElementById("repComentarios").value.trim() || null,
@@ -1303,32 +1110,59 @@ async function guardarNuevoReporte() {
 
     if (error) throw error;
 
-    mostrarToast("Reporte Registrado", "La falla fue enviada a Mantenimiento.");
+    mostrarToast("Incidencia Registrada", "El levantamiento quedó guardado en la bitácora.");
     document.getElementById("formReporte").reset();
+    document.getElementById("boxTipoOtro").classList.add("hidden");
     document.querySelectorAll(".photo-preview").forEach(img => { img.src = ""; img.style.display = "none"; });
     aplicarPerfilEnInterfaz();
-    cambiarVista('consulta');
+    cambiarVista('bitacora');
   } catch (err) {
     alert("Error de registro: " + err.message);
   } finally {
     btn.disabled = false;
-    btn.innerText = "📤 Enviar Reporte de Incidencia";
+    btn.innerText = "📤 Registrar Incidencia";
   }
 }
 
-// 2. CONSULTAR EXISTENTES
-async function cargarConsultaPublica() {
-  const tb = document.querySelector("#tblConsultaPublica tbody");
-  tb.innerHTML = '<tr><td colspan="8" class="text-center" style="padding:18px; color:var(--text-muted);">Consultando...</td></tr>';
+// ==========================================
+// 2. BITÁCORA / CONSULTA
+// ==========================================
+async function cargarBitacoraIncidencias() {
+  const tb = document.querySelector("#tblBitacora tbody");
+  tb.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:var(--text-muted);">Cargando bitácora...</td></tr>';
 
   try {
     const { data, error } = await sb.from('vista_incidencias_mtto').select('*').order('fecha_reporte', { ascending: false });
     if (error) throw error;
-    consultaPublicaEnMemoria = data || [];
-    filtrarConsultaPublicaEnVivo();
+
+    // Ordenar por criticidad (Alto -> Medio -> Bajo) y luego fecha
+    const peso = { 'Alto': 1, 'Medio': 2, 'Bajo': 3 };
+    incidenciasEnMemoria = (data || []).sort((a, b) => {
+      const pA = peso[a.flujo_clientes] || 4;
+      const pB = peso[b.flujo_clientes] || 4;
+      if (pA !== pB) return pA - pB;
+      return new Date(b.fecha_reporte) - new Date(a.fecha_reporte);
+    });
+
+    actualizarContadoresBitacora();
+    aplicarFiltrosBitacora();
   } catch (err) {
     console.error(err);
   }
+}
+
+function actualizarContadoresBitacora() {
+  let sinAt = 0, enProc = 0, rech = 0, conc = 0;
+  incidenciasEnMemoria.forEach(t => {
+    if (t.estatus === 'Concluido') conc++;
+    else if (t.estatus === 'Rechazado') rech++;
+    else if (t.estatus === 'En proceso') enProc++;
+    else sinAt++;
+  });
+  document.getElementById("kpiBitSinAtender").innerText = sinAt;
+  document.getElementById("kpiBitEnProceso").innerText = enProc;
+  document.getElementById("kpiBitRechazados").innerText = rech;
+  document.getElementById("kpiBitConcluidos").innerText = conc;
 }
 
 function toggleMisReportes() {
@@ -1339,693 +1173,239 @@ function toggleMisReportes() {
     btn.style.color = "#ffffff";
     btn.innerText = "✓ Viendo Mis Reportes";
   } else {
-    btn.style.background = "rgba(255, 255, 255, 0.8)";
+    btn.style.background = "#ffffff";
     btn.style.color = "var(--primary)";
-    btn.innerText = "👤 Ver Solo Mis Reportes";
+    btn.innerText = "👤 Mis Reportes";
   }
-  filtrarConsultaPublicaEnVivo();
+  aplicarFiltrosBitacora();
 }
 
-function filtrarConsultaPublicaEnVivo() {
-  const dist = document.getElementById("filtroConsultaDistribuidora").value;
-  const busq = document.getElementById("busquedaConsultaTexto").value.toLowerCase().trim();
-  const tb = document.querySelector("#tblConsultaPublica tbody");
+function actualizarFiltroAgenciasBitacora() {
+  const dist = document.getElementById("filBitDist").value;
+  const selAg = document.getElementById("filBitAgencia");
+  selAg.innerHTML = '<option value="TODAS">Agencia: Todas</option>';
+
+  if (dist === "Automaya") {
+    selAg.innerHTML += '<option value="Montejo">Montejo</option><option value="Itzáes">Itzáes</option><option value="Valladolid">Valladolid</option>';
+  } else if (dist === "Caribe") {
+    selAg.innerHTML += '<option value="Cancún">Cancún</option><option value="Playa del Carmen">Playa del Carmen</option>';
+  } else if (dist === "Chetumal") {
+    selAg.innerHTML += '<option value="Chetumal Matriz">Chetumal Matriz</option>';
+  } else if (dist === "Millenium") {
+    selAg.innerHTML += '<option value="Millenium Matriz">Millenium Matriz</option>';
+  } else if (dist === "GrupoCER") {
+    selAg.innerHTML += '<option value="Oficinas Corporativas">Oficinas Corporativas</option>';
+  } else {
+    selAg.innerHTML += '<option value="Montejo">Montejo</option><option value="Itzáes">Itzáes</option><option value="Valladolid">Valladolid</option><option value="Cancún">Cancún</option><option value="Playa del Carmen">Playa del Carmen</option><option value="Chetumal Matriz">Chetumal Matriz</option><option value="Millenium Matriz">Millenium Matriz</option><option value="Oficinas Corporativas">Oficinas Corporativas</option>';
+  }
+}
+
+function aplicarFiltrosBitacora() {
+  const fDist = document.getElementById("filBitDist").value;
+  const fAg = document.getElementById("filBitAgencia").value;
+  const fEst = document.getElementById("filBitEstatus").value;
+  const fFlujo = document.getElementById("filBitFlujo").value;
+  const fTexto = document.getElementById("filBitTexto").value.toLowerCase().trim();
+
+  const tb = document.querySelector("#tblBitacora tbody");
   tb.innerHTML = "";
 
-  let filtrados = consultaPublicaEnMemoria;
+  let lista = incidenciasEnMemoria;
 
   if (filtroMisReportesActivo && usuarioActual) {
-    filtrados = filtrados.filter(t => t.reportado_por_email === usuarioActual.email_corporativo);
+    lista = lista.filter(t => t.reportado_por_email === usuarioActual.email_corporativo);
   }
-  if (dist !== "TODAS") filtrados = filtrados.filter(t => t.distribuidora === dist);
-  if (busq) {
-    filtrados = filtrados.filter(t => 
-      (t.area && t.area.toLowerCase().includes(busq)) || 
-      (t.descripcion && t.descripcion.toLowerCase().includes(busq)) ||
-      (t.reportado_por_nombre && t.reportado_por_nombre.toLowerCase().includes(busq))
+  if (fDist !== "TODAS") lista = lista.filter(t => t.distribuidora === fDist);
+  if (fAg !== "TODAS") lista = lista.filter(t => t.agencia === fAg);
+  if (fEst !== "TODOS") lista = lista.filter(t => t.estatus === fEst);
+  if (fFlujo !== "TODOS") lista = lista.filter(t => t.flujo_clientes === fFlujo);
+  if (fTexto) {
+    lista = lista.filter(t => 
+      (t.area_afectada && t.area_afectada.toLowerCase().includes(fTexto)) ||
+      (t.detalle_area && t.detalle_area.toLowerCase().includes(fTexto)) ||
+      (t.descripcion && t.descripcion.toLowerCase().includes(fTexto)) ||
+      (t.reportado_por_nombre && t.reportado_por_nombre.toLowerCase().includes(fTexto)) ||
+      (t.folio_clickup && t.folio_clickup.toLowerCase().includes(fTexto))
     );
   }
-
-  if (filtrados.length === 0) {
-    tb.innerHTML = '<tr><td colspan="8" class="text-center" style="padding:18px; color:var(--text-muted);">No hay reportes con este criterio.</td></tr>';
-    return;
-  }
-
-  filtrados.forEach(t => {
-    let statusClass = "status-sin-empezar";
-    if (t.estatus === 'En proceso') statusClass = "status-en-proceso";
-    if (t.estatus === 'En espera de calificación') statusClass = "status-por-validar";
-    if (t.estatus === 'En re-trabajo') statusClass = "status-retrabajo";
-    if (t.estatus === 'Concluido') statusClass = "status-concluido";
-
-    const fReg = new Date(t.fecha_reporte).toLocaleDateString('es-MX');
-    const fComp = t.fecha_compromiso ? new Date(t.fecha_compromiso + "T00:00:00").toLocaleDateString('es-MX') : 'En revisión';
-    const solicitante = t.reportado_por_nombre ? `${t.reportado_por_nombre} (${t.reportado_por_puesto})` : t.dpto_reporte;
-
-    let btnEvaluarHtml = '<span style="color:var(--text-soft); font-size:10px;">--</span>';
-    const esMio = (usuarioActual && t.reportado_por_email === usuarioActual.email_corporativo);
-
-    if (t.estatus === 'En espera de calificación' && esMio) {
-      btnEvaluarHtml = `<button type="button" class="btn-submit" style="height:26px; font-size:10px; padding:0 10px; margin:0; background:#f59e0b;" onclick="abrirModalEvaluacion('${t.id}')">⭐ Evaluar</button>`;
-    } else if (t.calificacion_estrellas) {
-      btnEvaluarHtml = `<span style="font-weight:800; color:#f59e0b;">${t.calificacion_estrellas} ★</span>`;
-    }
-
-    tb.innerHTML += `<tr>
-      <td>${fReg}</td>
-      <td><strong>${t.distribuidora}</strong></td>
-      <td><strong>${t.area}</strong></td>
-      <td><span style="font-size:10px; color:#475569;">${solicitante}</span></td>
-      <td><span class="status-badge ${statusClass}">${t.estatus}</span></td>
-      <td>${fComp}</td>
-      <td style="text-align:center;">${btnEvaluarHtml}</td>
-      <td style="text-align:center;">
-        <button type="button" class="btn-action-icon" title="Ver Expediente" onclick="abrirModalExpediente('${t.id}')">👁️</button>
-      </td>
-    </tr>`;
-  });
-}
-
-// 2.1 EVALUACIÓN Y NOTIFICACIÓN
-function abrirModalEvaluacion(id) {
-  document.getElementById("evalTicketId").value = id;
-  calificacionSeleccionada = 0;
-  seleccionarEstrella(0);
-  document.getElementById("evalComentario").value = "";
-  document.getElementById("prevQueja").style.display = "none";
-  document.getElementById("modalEvaluacion").classList.add("open");
-}
-
-function seleccionarEstrella(num) {
-  calificacionSeleccionada = num;
-  const estrellas = document.querySelectorAll("#contenedorEstrellas span");
-  estrellas.forEach((s, idx) => {
-    s.classList.toggle("active", idx < num);
-  });
-
-  const boxCom = document.getElementById("boxRetroComentario");
-  const boxQueja = document.getElementById("boxFotoQueja");
-  const lblDiag = document.getElementById("lblDiagnosticoEstrellas");
-
-  if (num === 5) {
-    lblDiag.innerText = "⭐⭐⭐⭐⭐ Excelente / Trabajo Conforme";
-    lblDiag.style.color = "var(--flujo-bajo)";
-    boxCom.classList.add("hidden");
-    boxQueja.classList.add("hidden");
-  } else if (num >= 3) {
-    lblDiag.innerText = "Aceptable con Observaciones";
-    lblDiag.style.color = "var(--flujo-medio)";
-    boxCom.classList.remove("hidden");
-    document.getElementById("lblRetroComentario").innerText = "Comentario de Observación Obligatorio *";
-    boxQueja.classList.add("hidden");
-  } else if (num >= 1) {
-    lblDiag.innerText = "⚠️ Requiere Re-trabajo (Escalamiento a Dirección)";
-    lblDiag.style.color = "var(--flujo-alto)";
-    boxCom.classList.remove("hidden");
-    document.getElementById("lblRetroComentario").innerText = "Motivo de la Falla No Resuelta *";
-    boxQueja.classList.remove("hidden");
-  }
-}
-
-async function guardarEvaluacionSolicitante() {
-  if (calificacionSeleccionada === 0) {
-    alert("Por favor selecciona una calificación de 1 a 5 estrellas.");
-    return;
-  }
-
-  const id = document.getElementById("evalTicketId").value;
-  const comentario = document.getElementById("evalComentario").value.trim();
-  const fileQ = document.getElementById("fileQueja").files[0];
-  const btn = document.getElementById("btnGuardarEvaluacion");
-
-  if (calificacionSeleccionada <= 4 && !comentario) {
-    alert("Debes escribir un comentario explicando la calificación.");
-    return;
-  }
-  if (calificacionSeleccionada <= 2 && !fileQ) {
-    alert("Para reportar un trabajo que requiere re-trabajo debes adjuntar la fotografía de evidencia.");
-    return;
-  }
-
-  btn.disabled = true;
-  btn.innerText = "Guardando...";
-
-  try {
-    let urlFotoQueja = null;
-    if (fileQ) urlFotoQueja = await subirImagenASupabase(fileQ, "quejas");
-
-    let payload = {
-      calificacion_estrellas: calificacionSeleccionada,
-      retroalimentacion_usuario: comentario || null,
-      foto_queja_retrabajo: urlFotoQueja,
-      fecha_evaluacion: new Date().toISOString()
-    };
-
-    if (calificacionSeleccionada <= 2) {
-      payload.fecha_rechazo_retrabajo = new Date().toISOString();
-    }
-
-    const { error } = await sb.from('incidencias_mtto').update(payload).eq('id', id);
-    if (error) throw error;
-
-    if (calificacionSeleccionada <= 2) {
-      const ticket = consultaPublicaEnMemoria.find(t => t.id === id);
-      dispararCorreoEscalamientoDireccion(ticket, comentario, urlFotoQueja);
-    }
-
-    mostrarToast("Evaluación Registrada", "Gracias por retroalimentar el servicio.");
-    cerrarModal("modalEvaluacion");
-    cargarConsultaPublica();
-  } catch (err) {
-    alert("Error al calificar: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "✓ Confirmar Calificación";
-  }
-}
-
-function dispararCorreoEscalamientoDireccion(ticket, queja, urlFoto) {
-  const asunto = encodeURIComponent(`🚨 ESCALAMIENTO | Trabajo Deficiente Mtto en ${ticket.distribuidora} - ${ticket.area}`);
-  const cuerpo = encodeURIComponent(
-    `ATENCIÓN DIRECCIÓN GENERAL Y CALIDAD:\n\n` +
-    `Se ha reportado un trabajo que REQUIERE RE-TRABAJO calificado con ${calificacionSeleccionada} estrella(s).\n\n` +
-    `--- DETALLES DEL REPORTE ---\n` +
-    `• Agencia / Área: ${ticket.distribuidora} - ${ticket.area}\n` +
-    `• Solicitante: ${ticket.reportado_por_nombre} (${ticket.reportado_por_puesto})\n` +
-    `• Técnico Asignado: ${ticket.responsable_mtto || 'Sin asignar'}\n` +
-    `• Costo Incurrido Preliminar: $${ticket.costo_real} MXN\n\n` +
-    `--- MOTIVO DEL RECHAZO ---\n` +
-    `"${queja}"\n\n` +
-    `• Evidencia del trabajo mal hecho: ${urlFoto || 'Sin foto'}\n` +
-    `• Foto solución previa de Mtto: ${ticket.foto_resolucion_1 || 'Sin foto'}\n\n` +
-    `El folio ha sido retornado a Mantenimiento con estatus de EN RE-TRABAJO prioritario.`
-  );
-
-  const cc = CORREOS_COPIA.join(",");
-  const enlaceMailto = `mailto:${CORREO_DIRECTOR}?cc=${cc}&subject=${asunto}&body=${cuerpo}`;
-  window.open(enlaceMailto, '_blank');
-}
-
-// 3. CONSOLA DE TRABAJO (CON TABS EN LUGAR DE SELECT)
-async function cargarConsolaMtto() {
-  try {
-    const { data, error } = await sb.from('vista_incidencias_mtto').select('*');
-    if (error) throw error;
-    ticketsEnMemoria = ordenarPorFlujo(data || []);
-    actualizarBadgesTabsConsola();
-    filtrarDeckEnVivo();
-  } catch (err) {
-    console.error(err);
-  }
-}
-
-function actualizarBadgesTabsConsola() {
-  let sinEmp = 0, enProc = 0, esperando = 0, retrab = 0, concluidos = 0;
-  ticketsEnMemoria.forEach(t => {
-    if (t.estatus === 'Concluido') concluidos++;
-    else if (t.estatus === 'En re-trabajo') retrab++;
-    else if (t.estatus === 'En espera de calificación') esperando++;
-    else if (t.estatus === 'En proceso') enProc++;
-    else sinEmp++;
-  });
-
-  document.getElementById("badgeTabTodos").innerText = ticketsEnMemoria.length;
-  document.getElementById("badgeTabSinEmp").innerText = sinEmp;
-  document.getElementById("badgeTabEnProc").innerText = enProc;
-  document.getElementById("badgeTabEsperando").innerText = esperando;
-  document.getElementById("badgeTabRetrab").innerText = retrab;
-  document.getElementById("badgeTabConcluido").innerText = concluidos;
-}
-
-function seleccionarTabEstatus(estatus, btn) {
-  estatusTabActual = estatus;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  filtrarDeckEnVivo();
-}
-
-function filtrarDeckEnVivo() {
-  const dist = document.getElementById("filtroConsolaDist").value;
-  const busq = document.getElementById("busquedaConsolaTexto").value.toLowerCase().trim();
-  const cont = document.getElementById("contenedorDeckMtto");
-  cont.innerHTML = "";
-
-  let filtrados = ticketsEnMemoria;
-  if (dist !== "TODAS") filtrados = filtrados.filter(t => t.distribuidora === dist);
-  if (estatusTabActual !== "TODOS") filtrados = filtrados.filter(t => t.estatus === estatusTabActual);
-  if (busq) {
-    filtrados = filtrados.filter(t => 
-      (t.area && t.area.toLowerCase().includes(busq)) || 
-      (t.descripcion && t.descripcion.toLowerCase().includes(busq)) ||
-      (t.responsable_mtto && t.responsable_mtto.toLowerCase().includes(busq))
-    );
-  }
-
-  if (filtrados.length === 0) {
-    cont.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:30px; color:var(--text-muted);">No hay incidencias en esta sección.</div>';
-    return;
-  }
-
-  filtrados.forEach(t => {
-    let statusClass = "status-sin-empezar";
-    if (t.estatus === 'En proceso') statusClass = "status-en-proceso";
-    if (t.estatus === 'En espera de calificación') statusClass = "status-por-validar";
-    if (t.estatus === 'En re-trabajo') statusClass = "status-retrabajo";
-    if (t.estatus === 'Concluido') statusClass = "status-concluido";
-
-    const atraso = parseInt(t.atraso_dias) || 0;
-    const diasTotales = parseInt(t.dias_totales_resolucion) || 0;
-    const fReg = new Date(t.fecha_reporte).toLocaleDateString('es-MX');
-    const fComp = t.fecha_compromiso ? new Date(t.fecha_compromiso + "T00:00:00").toLocaleDateString('es-MX') : 'Sin fecha';
-
-    let fotosHtml = '';
-    if (t.foto_incidencia_1) fotosHtml += `<img src="${t.foto_incidencia_1}" onclick="window.open('${t.foto_incidencia_1}')" title="Foto Inicial">`;
-    if (t.foto_resolucion_1) fotosHtml += `<img src="${t.foto_resolucion_1}" onclick="window.open('${t.foto_resolucion_1}')" title="Solución 1" style="border:2px solid #15803d;">`;
-    if (t.foto_queja_retrabajo) fotosHtml += `<img src="${t.foto_queja_retrabajo}" onclick="window.open('${t.foto_queja_retrabajo}')" title="Queja" style="border:2px solid #dc2626;">`;
-    if (t.foto_retrabajo) fotosHtml += `<img src="${t.foto_retrabajo}" onclick="window.open('${t.foto_retrabajo}')" title="Re-trabajo" style="border:2px solid #2563eb;">`;
-
-    // BLOQUEO INMUTABLE SI ESTÁ CONCLUIDO
-    let accionesHtml = '';
-    if (t.estatus === 'Concluido') {
-      accionesHtml = `<span style="font-size:10px; font-weight:800; color:#15803d;">🔒 Concluido e Inmutable</span>`;
-    } else if (t.estatus === 'En re-trabajo') {
-      accionesHtml = `<button type="button" class="btn-submit" style="width:auto; height:28px; font-size:10px; padding:0 10px; margin-top:0; background:var(--flujo-alto);" onclick="abrirModalRetrabajo('${t.id}')">🔄 Re-trabajo</button>`;
-    } else {
-      accionesHtml = `
-        <button type="button" class="btn-submit" style="width:auto; height:28px; font-size:10px; padding:0 8px; margin-top:0; background:${t.compromiso_bloqueado ? '#94a3b8' : 'var(--primary)'};" onclick="abrirModalAsignar('${t.id}')">
-          📋 Asignar
-        </button>
-        <button type="button" class="btn-submit" style="width:auto; height:28px; font-size:10px; padding:0 8px; margin-top:0; background:var(--flujo-bajo);" onclick="abrirModalResolver('${t.id}')">
-          ✅ Entregar
-        </button>
-      `;
-    }
-
-    const esAdmin = (usuarioActual && usuarioActual.rol_interfaz === 'Admin');
-
-    cont.innerHTML += `
-      <div class="deck-card flujo-${t.flujo_clientes} ${t.estatus === 'En re-trabajo' ? 'retrabajo-activo' : ''}">
-        <div class="deck-header">
-          <div>
-            <div class="deck-dist">${t.distribuidora} • ${t.dpto_reporte}</div>
-            <div class="deck-title">${t.area}</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span class="status-badge ${statusClass}">${t.estatus}</span>
-            ${esAdmin ? `<button type="button" class="btn-action-icon" style="color:#dc2626;" title="Eliminar como Administrador" onclick="solicitarBorradoRegistro('${t.id}')">🗑️</button>` : ''}
-          </div>
-        </div>
-
-        <div style="font-size:11px; color:#475569;">
-          <strong>Reportó:</strong> ${t.reportado_por_nombre || 'No especificado'} (${t.reportado_por_puesto || '--'})
-        </div>
-
-        <div style="font-size:12px; color:var(--text-main);">${t.descripcion}</div>
-
-        <div class="deck-meta">
-          <span>📅 ${fReg}</span> • 
-          <span>🎯 Entrega: <strong>${fComp}</strong></span><br>
-          <span>⏱️ <strong>${diasTotales} días totales</strong></span>
-          ${atraso > 0 ? `<span class="atraso-pill">+${atraso} d atraso</span>` : '<span style="font-size:9px; color:#059669; font-weight:700;">(A tiempo)</span>'}
-        </div>
-
-        <div class="deck-photos">${fotosHtml}</div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #f1f5f9; padding-top:6px; margin-top:4px;">
-          <div style="font-size:10px; color:var(--text-muted);">
-            👤 ${t.responsable_mtto || 'Sin asignar'}<br>
-            💰 Cotizado: $${(parseFloat(t.costo_estimado) || 0).toLocaleString("es-MX", {minimumFractionDigits: 2})}
-          </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            ${accionesHtml}
-          </div>
-        </div>
-      </div>
-    `;
-  });
-}
-
-// 3.1 MODAL ASIGNAR
-function abrirModalAsignar(id) {
-  const t = ticketsEnMemoria.find(item => item.id === id);
-  if (!t || t.estatus === 'Concluido') return;
-
-  document.getElementById("asigTicketId").value = t.id;
-  document.getElementById("modalAsignarTitulo").innerText = `${t.distribuidora} - ${t.area}`;
-  document.getElementById("asigResponsable").value = t.responsable_mtto || "";
-  document.getElementById("asigFechaCompromiso").value = t.fecha_compromiso || "";
-  document.getElementById("asigCostoEstimado").value = t.costo_estimado || "0.00";
-  document.getElementById("asigComentarios").value = t.comentarios || "";
-  document.getElementById("boxAlertaHolgura").classList.add("hidden");
-
-  const fCompInp = document.getElementById("asigFechaCompromiso");
-  const cEstInp = document.getElementById("asigCostoEstimado");
-  const btn = document.getElementById("btnGuardarAsignar");
-
-  if (t.compromiso_bloqueado) {
-    fCompInp.disabled = true;
-    cEstInp.disabled = true;
-    fCompInp.classList.add("locked-input");
-    cEstInp.classList.add("locked-input");
-    btn.disabled = true;
-    btn.innerText = "🔒 Compromiso Bloqueado";
-  } else {
-    fCompInp.disabled = false;
-    cEstInp.disabled = false;
-    fCompInp.classList.remove("locked-input");
-    cEstInp.classList.remove("locked-input");
-    btn.disabled = false;
-    btn.innerText = "💾 Guardar Compromiso";
-  }
-
-  document.getElementById("modalAsignar").classList.add("open");
-}
-
-async function confirmarYGuardarAsignacion() {
-  const id = document.getElementById("asigTicketId").value;
-  const t = ticketsEnMemoria.find(item => item.id === id);
-  const resp = document.getElementById("asigResponsable").value.trim();
-  const fComp = document.getElementById("asigFechaCompromiso").value;
-  const cEst = parseFloat(document.getElementById("asigCostoEstimado").value) || 0;
-
-  if (!resp || !fComp) {
-    alert("Debes indicar el Técnico Responsable y la Fecha Compromiso.");
-    return;
-  }
-
-  if (!confirm("⚠️ ATENCIÓN:\nUna vez guardada la fecha compromiso y el costo cotizado, quedarán congelados de forma definitiva.\n\n¿Deseas confirmar la asignación?")) return;
-
-  const btn = document.getElementById("btnGuardarAsignar");
-  btn.disabled = true;
-  btn.innerText = "Guardando...";
-
-  try {
-    const { error } = await sb.from('incidencias_mtto').update({
-      responsable_mtto: resp,
-      fecha_compromiso: fComp,
-      costo_estimado: cEst,
-      comentarios: document.getElementById("asigComentarios").value.trim() || null,
-      compromiso_bloqueado: true
-    }).eq('id', id);
-
-    if (error) throw error;
-
-    // Disparar correo de seguimiento al solicitante
-    if (t && t.reportado_por_email) {
-      notificarCompromisoAlSolicitante(t, resp, fComp);
-    }
-
-    mostrarToast("Compromiso Congelado", "La incidencia pasó a En Proceso.");
-    cerrarModal('modalAsignar');
-    cargarConsolaMtto();
-  } catch (err) {
-    alert("Error: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "💾 Guardar Compromiso";
-  }
-}
-
-function notificarCompromisoAlSolicitante(ticket, tecnico, fecha) {
-  const fMex = new Date(fecha + "T00:00:00").toLocaleDateString('es-MX');
-  const asunto = encodeURIComponent(`[Grupo CER MTTO] Programación de Reporte: ${ticket.distribuidora} - ${ticket.area}`);
-  const cuerpo = encodeURIComponent(
-    `Hola ${ticket.reportado_por_nombre}:\n\n` +
-    `Te informamos que tu reporte de mantenimiento ha sido asignado y programado:\n\n` +
-    `• Ubicación: ${ticket.distribuidora} - ${ticket.area}\n` +
-    `• Falla reportada: ${ticket.descripcion}\n` +
-    `• Técnico asignado: ${tecnico}\n` +
-    `• Fecha tentativa de entrega: ${fMex}\n\n` +
-    `Te notificaremos cuando el trabajo esté concluido para tu visto bueno.`
-  );
-  window.open(`mailto:${ticket.reportado_por_email}?subject=${asunto}&body=${cuerpo}`, '_blank');
-}
-
-// 3.2 MODAL RESOLVER (ENTREGA MTTO)
-function abrirModalResolver(id) {
-  const t = ticketsEnMemoria.find(item => item.id === id);
-  if (!t || t.estatus === 'Concluido') return;
-
-  document.getElementById("resTicketId").value = t.id;
-  document.getElementById("modalResolverTitulo").innerText = `Entrega: ${t.distribuidora} - ${t.area}`;
-  document.getElementById("resCostoReal").value = t.costo_real > 0 ? t.costo_real : (t.costo_estimado || "0.00");
-
-  document.getElementById("fileRes1").value = "";
-  document.getElementById("fileRes2").value = "";
-  document.getElementById("fileRes3").value = "";
-  document.getElementById("prevRes1").style.display = t.foto_resolucion_1 ? "block" : "none";
-  if (t.foto_resolucion_1) document.getElementById("prevRes1").src = t.foto_resolucion_1;
-
-  document.getElementById("modalResolver").classList.add("open");
-}
-
-async function guardarResolucionTicket() {
-  const id = document.getElementById("resTicketId").value;
-  const t = ticketsEnMemoria.find(item => item.id === id);
-  const cReal = parseFloat(document.getElementById("resCostoReal").value) || 0;
-  const fileR1 = document.getElementById("fileRes1").files[0];
-
-  if (cReal <= 0) {
-    alert("Debes indicar el Costo Real Incurrido mayor a $0.");
-    return;
-  }
-  if (!fileR1 && (!t || !t.foto_resolucion_1)) {
-    alert("Debes cargar la Foto de Cierre 1 como comprobante.");
-    return;
-  }
-
-  const btn = document.getElementById("btnGuardarResolver");
-  btn.disabled = true;
-  btn.innerText = "Entregando...";
-
-  try {
-    let updatePayload = {
-      costo_real: cReal,
-      fecha_resolucion: new Date().toISOString().split('T')[0],
-      fecha_hora_resolucion: new Date().toISOString()
-    };
-
-    if (fileR1) updatePayload.foto_resolucion_1 = await subirImagenASupabase(fileR1, "resoluciones");
-    const fileR2 = document.getElementById("fileRes2").files[0];
-    if (fileR2) updatePayload.foto_resolucion_2 = await subirImagenASupabase(fileR2, "resoluciones");
-    const fileR3 = document.getElementById("fileRes3").files[0];
-    if (fileR3) updatePayload.foto_resolucion_3 = await subirImagenASupabase(fileR3, "resoluciones");
-
-    const { error } = await sb.from('incidencias_mtto').update(updatePayload).eq('id', id);
-    if (error) throw error;
-
-    // Disparar correo para que el solicitante califique
-    if (t && t.reportado_por_email) {
-      notificarEntregaAlSolicitante(t);
-    }
-
-    mostrarToast("Trabajo Entregado", "El ticket quedó en espera de calificación del solicitante.");
-    cerrarModal('modalResolver');
-    cargarConsolaMtto();
-  } catch (err) {
-    alert("Error al entregar: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "📤 Entregar para Validación";
-  }
-}
-
-function notificarEntregaAlSolicitante(ticket) {
-  const asunto = encodeURIComponent(`[Grupo CER MTTO] Trabajo Terminado - Califica tu reporte en ${ticket.area}`);
-  const cuerpo = encodeURIComponent(
-    `Hola ${ticket.reportado_por_nombre}:\n\n` +
-    `El equipo de mantenimiento ha marcado como RESUELTO el reporte en ${ticket.distribuidora} - ${ticket.area}.\n\n` +
-    `Por favor ingresa a la plataforma en la pestaña 'Consultar Existentes' para evaluar el trabajo con estrellas y cerrar formalmente el folio:\n\n` +
-    `Portal: https://marcot-pm.github.io/ActivacionesGrupoCER/mtto.html\n\n` +
-    `¡Gracias por ayudarnos a mantener la calidad de nuestras instalaciones!`
-  );
-  window.open(`mailto:${ticket.reportado_por_email}?subject=${asunto}&body=${cuerpo}`, '_blank');
-}
-
-// 3.3 RE-TRABAJO MTTO
-function abrirModalRetrabajo(id) {
-  const t = ticketsEnMemoria.find(item => item.id === id);
-  if (!t || t.estatus === 'Concluido') return;
-
-  document.getElementById("retTicketId").value = id;
-  document.getElementById("retFechaCompromiso").value = "";
-  document.getElementById("retCosto").value = "0.00";
-  document.getElementById("retNotas").value = "";
-  document.getElementById("prevRetrabajo").style.display = "none";
-  document.getElementById("modalRetrabajo").classList.add("open");
-}
-
-async function guardarRetrabajoMtto() {
-  const id = document.getElementById("retTicketId").value;
-  const t = ticketsEnMemoria.find(item => item.id === id);
-  const fCompRet = document.getElementById("retFechaCompromiso").value;
-  const cRet = parseFloat(document.getElementById("retCosto").value) || 0;
-  const notas = document.getElementById("retNotas").value.trim();
-  const fileRet = document.getElementById("fileRetrabajo").files[0];
-
-  if (!fCompRet) {
-    alert("Debes indicar la nueva fecha compromiso del re-trabajo.");
-    return;
-  }
-  if (!fileRet) {
-    alert("Debes cargar la fotografía de la corrección terminada.");
-    return;
-  }
-  if (!notas) {
-    alert("Explica qué trabajos adicionales se ejecutaron para corregir la falla.");
-    return;
-  }
-
-  const btn = document.getElementById("btnGuardarRetrabajo");
-  btn.disabled = true;
-  btn.innerText = "Guardando corrección...";
-
-  try {
-    const urlRet = await subirImagenASupabase(fileRet, "retrabajos");
-
-    const { error } = await sb.from('incidencias_mtto').update({
-      fecha_compromiso_retrabajo: fCompRet,
-      fecha_entrega_retrabajo: new Date().toISOString().split('T')[0],
-      costo_retrabajo: cRet,
-      foto_retrabajo: urlRet,
-      notas_retrabajo: notas,
-      calificacion_estrellas: null // Se reinicia para que vuelva a evaluar
-    }).eq('id', id);
-
-    if (error) throw error;
-
-    if (t && t.reportado_por_email) {
-      notificarEntregaAlSolicitante(t);
-    }
-
-    mostrarToast("Re-trabajo Entregado", "El folio volvió a En espera de calificación.");
-    cerrarModal('modalRetrabajo');
-    cargarConsolaMtto();
-  } catch (err) {
-    alert("Error: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "🔄 Re-entregar Trabajo";
-  }
-}
-
-// 4. DASHBOARD GENERAL
-async function cargarDashboardMtto() {
-  try {
-    const { data, error } = await sb.from('vista_incidencias_mtto').select('*');
-    if (error) throw error;
-    ticketsEnMemoria = ordenarPorFlujo(data || []);
-
-    let total = ticketsEnMemoria.length;
-    let concluidos = 0, sinEmpezar = 0, enProceso = 0;
-    let altoSinEmpezar = 0;
-    let gastoEstimado = 0, gastoRealTotal = 0;
-    let sumaEstrellas = 0, countEstrellas = 0;
-    let sumaLeadTime = 0, countLeadTime = 0;
-
-    ticketsEnMemoria.forEach(t => {
-      if (t.estatus === 'Concluido') {
-        concluidos++;
-        sumaLeadTime += parseInt(t.dias_totales_resolucion) || 0;
-        countLeadTime++;
-      } else if (t.estatus === 'En proceso') {
-        enProceso++;
-      } else if (t.estatus === 'Sin empezar') {
-        sinEmpezar++;
-        if (t.flujo_clientes === 'Alto') altoSinEmpezar++;
-      }
-
-      gastoEstimado += parseFloat(t.costo_estimado) || 0;
-      gastoRealTotal += parseFloat(t.costo_total_acumulado) || 0;
-
-      if (t.calificacion_estrellas) {
-        sumaEstrellas += parseInt(t.calificacion_estrellas);
-        countEstrellas++;
-      }
-    });
-
-    document.getElementById("kpiTotalTickets").innerText = total;
-    document.getElementById("kpiDesgloseTickets").innerText = `${sinEmpezar} Sin empezar | ${enProceso} Proceso | ${concluidos} Concluidas`;
-    document.getElementById("kpiAltoFlujoSinEmpezar").innerText = altoSinEmpezar;
-
-    const promLeadTime = countLeadTime > 0 ? (sumaLeadTime / countLeadTime).toFixed(1) : "0.0";
-    document.getElementById("kpiTiempoPromedioResolucion").innerText = `${promLeadTime} d`;
-
-    const promEstrellas = countEstrellas > 0 ? (sumaEstrellas / countEstrellas).toFixed(1) : "0.0";
-    document.getElementById("kpiSatisfaccionProm").innerText = `${promEstrellas} ★`;
-    document.getElementById("kpiTotalEvaluados").innerText = `${countEstrellas} de ${total} calificados`;
-
-    document.getElementById("kpiGastoTotal").innerText = `$${gastoRealTotal.toLocaleString("es-MX", {minimumFractionDigits: 2})} MXN`;
-    document.getElementById("kpiEstimadoVsReal").innerText = `Cotizado: $${gastoEstimado.toLocaleString("es-MX", {minimumFractionDigits: 2})} MXN`;
-
-    filtrarDashboardTabla();
-  } catch (err) {
-    console.error(err);
-  }
-}
-
-function filtrarDashboardTabla() {
-  const estFiltro = document.getElementById("filtroDashboardEstatus").value;
-  const tb = document.querySelector("#tblDashboardMtto tbody");
-  tb.innerHTML = "";
-
-  let lista = ticketsEnMemoria;
-  if (estFiltro !== "TODOS") lista = lista.filter(t => t.estatus === estFiltro);
 
   if (lista.length === 0) {
-    tb.innerHTML = '<tr><td colspan="10" class="text-center" style="padding:18px; color:var(--text-muted);">No hay incidencias con este estatus.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:18px; color:var(--text-muted);">No hay incidencias que coincidan con los filtros seleccionados.</td></tr>';
     return;
   }
 
+  const esMttoOAdmin = (usuarioActual && (usuarioActual.rol_interfaz === 'Mtto' || usuarioActual.rol_interfaz === 'Admin'));
+  const esAdmin = (usuarioActual && usuarioActual.rol_interfaz === 'Admin');
+
   lista.forEach(t => {
-    let statusClass = "status-sin-empezar";
+    let statusClass = "status-sin-atender";
     if (t.estatus === 'En proceso') statusClass = "status-en-proceso";
-    if (t.estatus === 'En espera de calificación') statusClass = "status-por-validar";
-    if (t.estatus === 'En re-trabajo') statusClass = "status-retrabajo";
+    if (t.estatus === 'Rechazado') statusClass = "status-rechazado";
     if (t.estatus === 'Concluido') statusClass = "status-concluido";
 
-    const atraso = parseInt(t.atraso_dias) || 0;
-    const diasTotales = parseInt(t.dias_totales_resolucion) || 0;
     const fReg = new Date(t.fecha_reporte).toLocaleDateString('es-MX');
-    const solicitante = t.reportado_por_nombre ? `${t.reportado_por_nombre} (${t.reportado_por_puesto})` : t.dpto_reporte;
+    const esMio = (usuarioActual && t.reportado_por_email === usuarioActual.email_corporativo);
+
+    let flujoBadge = `<span style="font-weight:800; color:var(--flujo-alto);">🚨 Alto</span>`;
+    if (t.flujo_clientes === 'Medio') flujoBadge = `<span style="font-weight:800; color:var(--flujo-medio);">⚙️ Medio</span>`;
+    if (t.flujo_clientes === 'Bajo') flujoBadge = `<span style="font-weight:800; color:var(--flujo-bajo);">✨ Bajo</span>`;
+
+    const folioHtml = t.folio_clickup 
+      ? `<span class="folio-pill">${t.folio_clickup}</span>` 
+      : `<span style="font-size:10px; color:var(--text-soft); font-style:italic;">Sin asignar</span>`;
+
+    // Botones de acción dinámicos
+    let btnsHtml = `<button type="button" class="btn-action-icon" title="Ver Expediente y Fotos" onclick="abrirModalExpediente('${t.id}')">👁️</button>`;
+
+    if (esMttoOAdmin && t.estatus !== 'Concluido') {
+      btnsHtml += ` <button type="button" class="btn-action-icon" style="color:var(--accent);" title="Asignar Folio ClickUp" onclick="abrirModalClickUp('${t.id}')">🔗</button>`;
+      btnsHtml += ` <button type="button" class="btn-action-icon" style="color:var(--flujo-alto);" title="Rechazar Incidencia" onclick="abrirModalRechazar('${t.id}')">🚫</button>`;
+    }
+
+    if (esMio || esAdmin) {
+      btnsHtml += ` <button type="button" class="btn-action-icon" style="color:#dc2626;" title="Eliminar mi reporte" onclick="borrarIncidenciaPropia('${t.id}')">🗑️</button>`;
+    }
 
     tb.innerHTML += `<tr>
       <td>${fReg}</td>
-      <td><strong>${t.distribuidora}</strong></td>
-      <td><strong>${t.area}</strong></td>
-      <td><span style="font-size:10px; color:#475569;">${solicitante}</span></td>
+      <td><strong>${t.distribuidora}</strong><br><span style="font-size:10px; color:var(--text-muted);">${t.agencia || '--'}</span></td>
+      <td><strong>${t.area_afectada || '--'}</strong> - ${t.detalle_area || ''}<br><span style="font-size:10px; color:var(--text-muted);">${t.tipo}</span></td>
+      <td>${flujoBadge}</td>
+      <td><span style="font-size:10px;">${t.reportado_por_nombre || '--'}</span></td>
       <td><span class="status-badge ${statusClass}">${t.estatus}</span></td>
-      <td>
-        <strong>${diasTotales} d totales</strong><br>
-        ${atraso > 0 ? `<span class="atraso-pill">+${atraso} d atraso</span>` : '<span style="font-size:10px; color:#059669; font-weight:700;">A tiempo</span>'}
-      </td>
-      <td style="text-align:right;">$${(parseFloat(t.costo_estimado) || 0).toLocaleString("es-MX", {minimumFractionDigits: 2})}</td>
-      <td style="text-align:right; font-weight:700; color:var(--primary);">$${(parseFloat(t.costo_total_acumulado) || 0).toLocaleString("es-MX", {minimumFractionDigits: 2})}</td>
-      <td style="text-align:center; font-weight:800; color:#f59e0b;">${t.calificacion_estrellas ? t.calificacion_estrellas + ' ★' : '--'}</td>
-      <td style="text-align:center;">
-        <button type="button" class="btn-action-icon" title="Ver Expediente" onclick="abrirModalExpediente('${t.id}')">👁️</button>
-      </td>
+      <td>${folioHtml}</td>
+      <td style="text-align:center; white-space:nowrap;">${btnsHtml}</td>
     </tr>`;
   });
 }
 
-// 4.1 VISOR DE EXPEDIENTE (EL OJO)
+// 2.1 ACCIONES DE MTTO Y PROPIETARIO EN BITÁCORA
+function abrirModalClickUp(id) {
+  const t = incidenciasEnMemoria.find(item => item.id === id);
+  document.getElementById("cuTicketId").value = id;
+  document.getElementById("cuFolioInput").value = (t && t.folio_clickup) ? t.folio_clickup : "";
+  document.getElementById("modalClickUp").classList.add("open");
+}
+
+async function guardarFolioClickUp() {
+  const id = document.getElementById("cuTicketId").value;
+  const folio = document.getElementById("cuFolioInput").value.trim();
+
+  if (!folio) {
+    alert("Debes ingresar el folio de ClickUp.");
+    return;
+  }
+
+  const btn = document.getElementById("btnGuardarFolioCU");
+  btn.disabled = true;
+  btn.innerText = "Guardando...";
+
+  try {
+    const { error } = await sb.from('incidencias_mtto').update({
+      folio_clickup: folio,
+      motivo_rechazo: null
+    }).eq('id', id);
+
+    if (error) throw error;
+    mostrarToast("Folio Vinculado", "Estatus actualizado a En Proceso.");
+    cerrarModal("modalClickUp");
+    cargarBitacoraIncidencias();
+  } catch (err) {
+    alert("Error: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "🔗 Vincular Folio";
+  }
+}
+
+function abrirModalRechazar(id) {
+  document.getElementById("recTicketId").value = id;
+  document.getElementById("recMotivoInput").value = "";
+  document.getElementById("modalRechazar").classList.add("open");
+}
+
+async function guardarRechazoIncidencia() {
+  const id = document.getElementById("recTicketId").value;
+  const motivo = document.getElementById("recMotivoInput").value.trim();
+
+  if (!motivo) {
+    alert("Es obligatorio especificar el motivo del rechazo.");
+    return;
+  }
+
+  const btn = document.getElementById("btnConfirmarRechazo");
+  btn.disabled = true;
+  btn.innerText = "Rechazando...";
+
+  try {
+    const { error } = await sb.from('incidencias_mtto').update({
+      motivo_rechazo: motivo
+    }).eq('id', id);
+
+    if (error) throw error;
+    mostrarToast("Incidencia Rechazada", "El reporte fue cerrado con dictamen.");
+    cerrarModal("modalRechazar");
+    cargarBitacoraIncidencias();
+  } catch (err) {
+    alert("Error: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "🚫 Confirmar Rechazo";
+  }
+}
+
+async function borrarIncidenciaPropia(id) {
+  const confirma = confirm("⚠️ ADVERTENCIA:\nSi eliminas este reporte, no se podrá recuperar y tendrás que levantarlo de nuevo si aplica.\n\n¿Deseas eliminarlo definitivamente?");
+  if (!confirma) return;
+
+  try {
+    const { error } = await sb.from('incidencias_mtto').delete().eq('id', id);
+    if (error) throw error;
+    mostrarToast("Reporte Eliminado", "La incidencia fue borrada del sistema.");
+    cargarBitacoraIncidencias();
+  } catch (err) {
+    alert("Error al eliminar: " + err.message);
+  }
+}
+
+// 2.2 DESCARGA CSV DE REPORTES SIN ASIGNAR (MTTO / ADMIN)
+function descargarCSVSinAsignar() {
+  const pendientes = incidenciasEnMemoria.filter(t => t.estatus === 'Sin atender');
+  if (pendientes.length === 0) {
+    alert("No hay reportes en estatus 'Sin atender' para descargar.");
+    return;
+  }
+
+  let csv = "ID_Portal,Fecha_Reporte,Razon_Social,Agencia,Area_Afectada,Detalle_Area,Tipo_Dano,Flujo_Clientes,Descripcion,Solicitante,Foto_1,Foto_2,Foto_3\n";
+  pendientes.forEach(t => {
+    const f = new Date(t.fecha_reporte).toLocaleDateString('es-MX');
+    const descLimpia = (t.descripcion || "").replace(/(\r\n|\n|\r|,)/gm, " ");
+    const detLimpio = (t.detalle_area || "").replace(/,/g, " ");
+    csv += `"${t.id}","${f}","${t.distribuidora}","${t.agencia || ''}","${t.area_afectada || ''}","${detLimpio}","${t.tipo}","${t.flujo_clientes}","${descLimpia}","${t.reportado_por_nombre || ''}","${t.foto_incidencia_1 || ''}","${t.foto_incidencia_2 || ''}","${t.foto_incidencia_3 || ''}"\n`;
+  });
+
+  const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Levantamientos_Sin_Asignar_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  mostrarToast("Descarga Lista", `Se exportaron ${pendientes.length} reportes sin asignar.`);
+}
+
+// 2.3 VISOR EXPEDIENTE (EL OJO)
 function abrirModalExpediente(id) {
-  const t = (consultaPublicaEnMemoria.concat(ticketsEnMemoria)).find(item => item.id === id);
+  const t = incidenciasEnMemoria.find(item => item.id === id);
   if (!t) return;
 
-  document.getElementById("expAgenciaArea").innerText = `${t.distribuidora} - ${t.area}`;
+  document.getElementById("expTituloHeader").innerText = `${t.distribuidora} - ${t.agencia || ''}`;
   const fReg = new Date(t.fecha_reporte).toLocaleDateString('es-MX');
-  document.getElementById("expFechaFolio").innerText = `Reportado el: ${fReg} | Departamento: ${t.dpto_reporte} | Tipo: ${t.tipo}`;
+  document.getElementById("expSubHeader").innerText = `Reportado el ${fReg} | Área: ${t.area_afectada} (${t.detalle_area}) | Tipo: ${t.tipo}`;
 
-  document.getElementById("expReportante").innerText = t.reportado_por_nombre || 'No especificado';
-  document.getElementById("expPuesto").innerText = t.reportado_por_puesto || t.dpto_reporte;
-  document.getElementById("expTel").innerText = t.reportado_por_telefono || 'Sin teléfono';
-
-  let statusClass = "status-sin-empezar";
+  let statusClass = "status-sin-atender";
   if (t.estatus === 'En proceso') statusClass = "status-en-proceso";
-  if (t.estatus === 'En espera de calificación') statusClass = "status-por-validar";
-  if (t.estatus === 'En re-trabajo') statusClass = "status-retrabajo";
+  if (t.estatus === 'Rechazado') statusClass = "status-rechazado";
   if (t.estatus === 'Concluido') statusClass = "status-concluido";
 
   const stEl = document.getElementById("expBadgeEstatus");
@@ -2033,96 +1413,138 @@ function abrirModalExpediente(id) {
   stEl.className = `status-badge ${statusClass}`;
 
   const flEl = document.getElementById("expBadgeFlujo");
-  flEl.innerText = `Impacto: ${t.flujo_clientes}`;
+  flEl.innerText = `Flujo: ${t.flujo_clientes}`;
   flEl.style.color = `var(--flujo-${t.flujo_clientes.toLowerCase()})`;
 
-  const atrEl = document.getElementById("expBadgeAtraso");
-  const diasAtraso = parseInt(t.atraso_dias) || 0;
-  if (diasAtraso > 0 && t.estatus !== 'Concluido') {
-    atrEl.classList.remove("hidden");
-    atrEl.innerText = `⚠️ Retraso: ${diasAtraso} días`;
+  const cuPill = document.getElementById("expPillClickUp");
+  if (t.folio_clickup) {
+    cuPill.classList.remove("hidden");
+    cuPill.innerText = `ClickUp: ${t.folio_clickup}`;
   } else {
-    atrEl.classList.add("hidden");
+    cuPill.classList.add("hidden");
   }
 
-  const calEl = document.getElementById("expBadgeCalificacion");
-  if (t.calificacion_estrellas) {
-    calEl.innerText = `${t.calificacion_estrellas} ★ (${t.calificacion_estrellas >= 3 ? 'Aprobado' : 'Re-trabajo'})`;
-  } else {
-    calEl.innerText = 'Sin calificar';
-  }
+  document.getElementById("expReportante").innerText = t.reportado_por_nombre || '--';
+  document.getElementById("expPuesto").innerText = t.reportado_por_puesto || '--';
+  document.getElementById("expTel").innerText = t.reportado_por_telefono || 'Sin teléfono';
 
   document.getElementById("expDescripcion").innerText = t.descripcion || 'Sin descripción';
-  document.getElementById("expComentarios").innerText = t.comentarios ? `Nota inicial: ${t.comentarios}` : '';
-  document.getElementById("expResponsable").innerText = t.responsable_mtto || 'Sin asignar';
-  document.getElementById("expCompromiso").innerText = t.fecha_compromiso ? new Date(t.fecha_compromiso + "T00:00:00").toLocaleDateString('es-MX') : 'Sin fecha';
-  document.getElementById("expTiempoTotal").innerText = `${t.dias_totales_resolucion || 0} días`;
+  document.getElementById("expComentarios").innerText = t.comentarios ? `Nota adicional: ${t.comentarios}` : '';
 
-  document.getElementById("expCotizado").innerText = `$${(parseFloat(t.costo_estimado) || 0).toLocaleString("es-MX", {minimumFractionDigits: 2})}`;
-  document.getElementById("expReal").innerText = `$${(parseFloat(t.costo_real) || 0).toLocaleString("es-MX", {minimumFractionDigits: 2})}`;
-  document.getElementById("expRetrabajoCost").innerText = `$${(parseFloat(t.costo_retrabajo) || 0).toLocaleString("es-MX", {minimumFractionDigits: 2})}`;
-  document.getElementById("expTotalAcum").innerText = `$${(parseFloat(t.costo_total_acumulado) || 0).toLocaleString("es-MX", {minimumFractionDigits: 2})} MXN`;
-
-  const fRepBox = document.getElementById("expFotosReporte");
-  fRepBox.innerHTML = "";
-  if (t.foto_incidencia_1) fRepBox.innerHTML += `<img src="${t.foto_incidencia_1}" onclick="window.open('${t.foto_incidencia_1}')" title="Foto 1">`;
-  if (t.foto_incidencia_2) fRepBox.innerHTML += `<img src="${t.foto_incidencia_2}" onclick="window.open('${t.foto_incidencia_2}')" title="Foto 2">`;
-  if (t.foto_incidencia_3) fRepBox.innerHTML += `<img src="${t.foto_incidencia_3}" onclick="window.open('${t.foto_incidencia_3}')" title="Foto 3">`;
-  if (!t.foto_incidencia_1) fRepBox.innerHTML = '<span style="font-size:11px; color:var(--text-soft); font-style:italic;">Sin fotos registradas</span>';
-
-  const fCieBox = document.getElementById("expFotosCierre");
-  fCieBox.innerHTML = "";
-  if (t.foto_resolucion_1) fCieBox.innerHTML += `<img src="${t.foto_resolucion_1}" onclick="window.open('${t.foto_resolucion_1}')" title="Foto Solución 1" style="border:2px solid var(--flujo-bajo);">`;
-  if (t.foto_resolucion_2) fCieBox.innerHTML += `<img src="${t.foto_resolucion_2}" onclick="window.open('${t.foto_resolucion_2}')" title="Foto Solución 2" style="border:2px solid var(--flujo-bajo);">`;
-  
-  const fHoraEl = document.getElementById("expFechaHoraCierre");
-  if (t.foto_resolucion_1) {
-    const fHora = t.fecha_hora_resolucion ? new Date(t.fecha_hora_resolucion).toLocaleString('es-MX') : (t.fecha_resolucion || '');
-    fHoraEl.innerText = `Sello de entrega: ${fHora}`;
+  const boxRec = document.getElementById("expBoxRechazo");
+  if (t.motivo_rechazo) {
+    boxRec.classList.remove("hidden");
+    document.getElementById("expTextoRechazo").innerText = t.motivo_rechazo;
   } else {
-    fCieBox.innerHTML = '<span style="font-size:11px; color:var(--text-soft); font-style:italic;">Pendiente de entregar</span>';
-    fHoraEl.innerText = '';
+    boxRec.classList.add("hidden");
   }
 
-  const boxQ = document.getElementById("boxExpQuejaVisual");
-  if (t.calificacion_estrellas && t.calificacion_estrellas <= 2) {
-    boxQ.classList.remove("hidden");
-    document.getElementById("expTextoQueja").innerText = `"${t.retroalimentacion_usuario || 'Sin comentario detallado'}"`;
-    const fQuejaBox = document.getElementById("expFotosQueja");
-    fQuejaBox.innerHTML = t.foto_queja_retrabajo ? `<img src="${t.foto_queja_retrabajo}" onclick="window.open('${t.foto_queja_retrabajo}')" style="border:2px solid var(--flujo-alto);">` : '<span>Sin foto</span>';
-  } else {
-    boxQ.classList.add("hidden");
-  }
-
-  const boxR = document.getElementById("boxExpRetrabajoVisual");
-  if (t.foto_retrabajo) {
-    boxR.classList.remove("hidden");
-    document.getElementById("expTextoRetrabajo").innerText = `"${t.notas_retrabajo || 'Corrección aplicada'}"`;
-    document.getElementById("expFotosRetrabajo").innerHTML = `<img src="${t.foto_retrabajo}" onclick="window.open('${t.foto_retrabajo}')" style="border:2px solid var(--accent);">`;
-  } else {
-    boxR.classList.add("hidden");
-  }
+  const fBox = document.getElementById("expFotosReporte");
+  fBox.innerHTML = "";
+  if (t.foto_incidencia_1) fBox.innerHTML += `<img src="${t.foto_incidencia_1}" onclick="window.open('${t.foto_incidencia_1}')" title="Foto 1">`;
+  if (t.foto_incidencia_2) fBox.innerHTML += `<img src="${t.foto_incidencia_2}" onclick="window.open('${t.foto_incidencia_2}')" title="Foto 2">`;
+  if (t.foto_incidencia_3) fBox.innerHTML += `<img src="${t.foto_incidencia_3}" onclick="window.open('${t.foto_incidencia_3}')" title="Foto 3">`;
+  if (!t.foto_incidencia_1) fBox.innerHTML = '<span style="font-size:11px; color:var(--text-soft);">Sin fotografías</span>';
 
   document.getElementById("modalExpediente").classList.add("open");
 }
 
-// 5. BORRADO EXCLUSIVO (ADMIN)
-async function solicitarBorradoRegistro(id) {
-  const clave = prompt("⚠️ ACCIÓN RESERVADA PARA ADMINISTRACIÓN\nIngresa la clave maestra para eliminar definitivamente:");
-  if (clave === CLAVE_ADMIN_BORRADO) {
-    if (!confirm("¿Estás seguro de eliminar este ticket y todo su historial de la base de datos?")) return;
+// ==========================================
+// 3. PADRÓN DE ACCESOS (EXCLUSIVO ADMIN)
+// ==========================================
+async function cargarPadronUsuarios() {
+  if (!usuarioActual || usuarioActual.rol_interfaz !== 'Admin') return;
 
-    try {
-      const { error } = await sb.from('incidencias_mtto').delete().eq('id', id);
-      if (error) throw error;
-      mostrarToast("Registro Eliminado", "La incidencia fue purgada de la base de datos.");
-      cargarConsolaMtto();
-      cargarDashboardMtto();
-    } catch (err) {
-      alert("Error al eliminar: " + err.message);
-    }
-  } else if (clave !== null) {
-    alert("Clave incorrecta. Eliminación denegada.");
+  const tb = document.querySelector("#tblUsuariosPadron tbody");
+  tb.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:18px; color:var(--text-muted);">Cargando padrón...</td></tr>';
+
+  try {
+    const { data, error } = await sb.from('usuarios_autorizados').select('*').order('nombre_completo', { ascending: true });
+    if (error) throw error;
+    usuariosEnMemoria = data || [];
+    filtrarTablaUsuarios();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function filtrarTablaUsuarios() {
+  const fDist = document.getElementById("filUsrDist").value;
+  const fTexto = document.getElementById("filUsrTexto").value.toLowerCase().trim();
+  const tb = document.querySelector("#tblUsuariosPadron tbody");
+  tb.innerHTML = "";
+
+  let lista = usuariosEnMemoria;
+  if (fDist !== "TODAS") lista = lista.filter(u => u.distribuidoras === fDist);
+  if (fTexto) {
+    lista = lista.filter(u => 
+      u.nombre_completo.toLowerCase().includes(fTexto) || 
+      u.email_corporativo.toLowerCase().includes(fTexto)
+    );
+  }
+
+  if (lista.length === 0) {
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:18px; color:var(--text-muted);">No hay usuarios que coincidan.</td></tr>';
+    return;
+  }
+
+  lista.forEach(u => {
+    tb.innerHTML += `<tr>
+      <td><strong>${u.nombre_completo}</strong></td>
+      <td>${u.email_corporativo}</td>
+      <td>${u.telefono || '<span style="color:var(--text-soft);">--</span>'}</td>
+      <td>${u.area}</td>
+      <td><strong>${u.distribuidoras}</strong></td>
+      <td><span class="folio-pill">${u.rol_interfaz}</span></td>
+      <td style="text-align:center;">
+        <button type="button" class="btn-action-icon" style="color:#dc2626;" title="Eliminar Acceso" onclick="eliminarUsuarioPadron('${u.id}', '${u.nombre_completo}')">🗑️</button>
+      </td>
+    </tr>`;
+  });
+}
+
+function abrirModalNuevoUsuario() {
+  document.getElementById("formNuevoUsuario").reset();
+  document.getElementById("modalNuevoUsuario").classList.add("open");
+}
+
+async function guardarNuevoUsuarioPadron() {
+  const btn = document.getElementById("btnGuardarUsuario");
+  btn.disabled = true;
+  btn.innerText = "Guardando...";
+
+  try {
+    const { error } = await sb.from('usuarios_autorizados').insert([{
+      nombre_completo: document.getElementById("usrNombre").value.trim(),
+      email_corporativo: document.getElementById("usrEmail").value.trim().toLowerCase(),
+      telefono: document.getElementById("usrTelefono").value.trim() || null,
+      area: document.getElementById("usrArea").value,
+      distribuidoras: document.getElementById("usrDist").value,
+      rol_interfaz: document.getElementById("usrRol").value
+    }]);
+
+    if (error) throw error;
+    mostrarToast("Acceso Creado", "El usuario ya puede ingresar con su correo.");
+    cerrarModal("modalNuevoUsuario");
+    cargarPadronUsuarios();
+  } catch (err) {
+    alert("Error al registrar usuario: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "💾 Guardar Acceso";
+  }
+}
+
+async function eliminarUsuarioPadron(id, nombre) {
+  if (!confirm(`¿Estás seguro de revocar el acceso de ${nombre}?`)) return;
+
+  try {
+    const { error } = await sb.from('usuarios_autorizados').delete().eq('id', id);
+    if (error) throw error;
+    mostrarToast("Acceso Eliminado", `Se removió a ${nombre} del padrón.`);
+    cargarPadronUsuarios();
+  } catch (err) {
+    alert("Error al eliminar usuario: " + err.message);
   }
 }
 </script>
